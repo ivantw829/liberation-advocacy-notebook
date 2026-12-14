@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
-  "apkUrl": "https://github.com/ivantw829/LUVSIC/releases/download/v0.6.0/liberate.apk",
-  "notes": "v0.6.0 新功能：\n\n· 計時結束時可以記錄這次高潮了幾次\n· 補錄與編輯紀錄也能填寫高潮次數\n· 過往紀錄可在詳情頁直接補上次數\n· 匯出 Excel 多了「高潮次數」欄"
+  "version": "0.6.1",
+  "apkUrl": "https://github.com/ivantw829/LUVSIC/releases/download/v0.6.1/liberate.apk",
+  "notes": "紀錄詳情頁的高潮次數改為只顯示，要按「編輯」才能修改或補記，避免不小心改到紀錄。"
 }
