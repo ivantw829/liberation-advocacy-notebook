@@ -1,5 +1,5 @@
 {
-  "version": "0.6.1",
-  "apkUrl": "https://github.com/ivantw829/LUVSIC/releases/download/v0.6.1/liberate.apk",
-  "notes": "紀錄詳情頁的高潮次數改為只顯示，要按「編輯」才能修改或補記，避免不小心改到紀錄。"
+  "version": "0.6.2",
+  "apkUrl": "https://github.com/ivantw829/LUVSIC/releases/download/v0.6.2/liberate.apk",
+  "notes": "手機的返回鍵與返回手勢改為回到上一頁：會先關掉開著的彈窗，再沿原路回到上一個頁面或子分頁，不會再直接跳回手機桌面。"
 }

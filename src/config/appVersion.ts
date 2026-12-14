@@ -1,6 +1,6 @@
 /** App 版本配置（請透過 `npm run version:sync` 統一更新，勿單獨手改） */
 
-export const APP_VERSION = "0.6.1";
+export const APP_VERSION = "0.6.2";
 
 export const VERSION_CHECK_URL =
   import.meta.env.VITE_VERSION_CHECK_URL ||
