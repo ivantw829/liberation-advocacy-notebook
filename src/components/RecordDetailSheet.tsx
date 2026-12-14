@@ -4,8 +4,6 @@ import { formatDuration, formatDateCN, formatTime, weekdayLabel } from "@/lib/da
 import { t } from "@/lib/i18n";
 import Sheet from "@/components/Sheet";
 import Metric from "@/components/Metric";
-import OrgasmStepper from "@/components/OrgasmStepper";
-import { useRecordStore } from "@/store/useRecordStore";
 
 interface RecordDetailSheetProps {
   record: RecordEntry | null;
@@ -20,7 +18,6 @@ export default function RecordDetailSheet({
   onEdit,
   onDelete,
 }: RecordDetailSheetProps) {
-  const updateRecord = useRecordStore((s) => s.updateRecord);
   if (!record) return null;
 
   const isPartner = record.kind === "partner";
@@ -77,7 +74,7 @@ export default function RecordDetailSheet({
         </div>
       </div>
 
-      {/* 高潮次數：可直接補記或修改，過往紀錄也適用 */}
+      {/* 高潮次數：僅顯示，修改或補記請按「編輯」 */}
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <span className="label-eyebrow">{t("recordDetail.orgasms")}</span>
@@ -85,10 +82,12 @@ export default function RecordDetailSheet({
             <p className="mt-1 text-xs text-muted/80">{t("recordDetail.orgasmsUnset")}</p>
           )}
         </div>
-        <OrgasmStepper
-          value={record.orgasms ?? 0}
-          onChange={(v) => updateRecord(record.id, { orgasms: v })}
-        />
+        {record.orgasms != null && (
+          <span className="font-mono text-2xl text-amber-glow">
+            {record.orgasms}
+            <span className="ml-1 font-sans text-xs text-muted">{t("orgasmStepper.unit")}</span>
+          </span>
+        )}
       </div>
 
       {/* 對象（親熱） */}

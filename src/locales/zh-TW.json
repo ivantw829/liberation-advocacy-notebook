@@ -400,7 +400,7 @@
     "tools": "輔助道具",
     "noteTitle": "感受與想法",
     "orgasms": "高潮次數",
-    "orgasmsUnset": "尚未記錄，可直接補上",
+    "orgasmsUnset": "尚未記錄，可按「編輯」補上",
     "noteFormat": "「{0}」",
     "noNote": "本次未填寫備註。",
     "delete": "刪除",
