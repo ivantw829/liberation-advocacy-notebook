@@ -17,6 +17,8 @@ import PWAUpdatePrompt from "@/components/PWAUpdatePrompt";
 import AutoUpdateCheck from "@/components/AutoUpdateCheck";
 import { useNotification } from "@/hooks/useNotification";
 import { LOCALE } from "@/lib/i18n";
+import { initBackNav, requestBackSync } from "@/lib/backNav";
+import { canNavBack } from "@/store/useUIStore";
 
 export default function App() {
   const view = useUIStore((s) => s.view);
@@ -30,6 +32,17 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = LOCALE;
+  }, []);
+
+  // 返回鍵 / 返回手勢：先關最上層的彈窗，再回到上一頁，最後才離開 App
+  useEffect(() => {
+    initBackNav({
+      canHandle: () => canNavBack(useUIStore.getState()),
+      handle: () => {
+        if (useUIStore.getState().navBack()) window.scrollTo({ top: 0 });
+      },
+    });
+    return useUIStore.subscribe(requestBackSync);
   }, []);
 
   useEffect(() => {

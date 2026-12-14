@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AlertTriangle } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { useBackHandler } from "@/lib/backNav";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -29,6 +30,8 @@ export default function ConfirmDialog({
   const cancelRef = useRef<HTMLButtonElement>(null);
   /** 按下與放開都在背板上才關閉，避免放開後的 click 穿透到後方按鈕 */
   const pressedBackdrop = useRef(false);
+
+  useBackHandler(open, onCancel, 120);
 
   useEffect(() => {
     if (!open) return;

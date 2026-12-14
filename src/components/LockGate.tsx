@@ -5,6 +5,7 @@ import { useUIStore } from "@/store/useUIStore";
 import { toast } from "@/store/useToastStore";
 import { cn, isValidPin, sha256Hex } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { useBackHandler } from "@/lib/backNav";
 
 export default function LockGate() {
   const lock = useRecordStore((s) => s.settings.lock);
@@ -24,6 +25,9 @@ export default function LockGate() {
     () => lock.enabled && !!lock.passwordHash && !verified,
     [lock.enabled, lock.passwordHash, verified],
   );
+
+  // 鎖定畫面時返回不切換後方頁面，直接交給系統（App 退到背景）
+  useBackHandler(required, () => false, 150);
 
   useEffect(() => {
     if (!required) setPin("");

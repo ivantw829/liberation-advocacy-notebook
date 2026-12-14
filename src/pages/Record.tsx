@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import RecordForm from "@/components/RecordForm";
 import { useRecordStore } from "@/store/useRecordStore";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore, type RecordTab } from "@/store/useUIStore";
 import type { RecordEntry } from "@/types";
 import SubTabs from "@/components/SubTabs";
 import History from "@/pages/History";
@@ -55,7 +55,7 @@ export default function Record() {
     <div className="animate-fadeIn">
       <SubTabs
         value={subTab}
-        onChange={(k) => setSubTab(k as "new" | "history")}
+        onChange={(k) => setSubTab(k as RecordTab)}
         tabs={[
           { key: "new", label: t('record.title') },
           { key: "history", label: t('record.history') },

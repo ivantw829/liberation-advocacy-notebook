@@ -4,6 +4,7 @@ import { useUIStore } from "@/store/useUIStore";
 import { useRecordStore } from "@/store/useRecordStore";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
+import { useBackHandler } from "@/lib/backNav";
 import { useElapsed, formatClock } from "@/hooks/useElapsed";
 
 /* ============================================================================
@@ -83,6 +84,9 @@ export default function FloatingTimer() {
   useEffect(() => {
     if (showStopMenu) stopMenuBackdropPressed.current = false;
   }, [showStopMenu]);
+
+  // 返回鍵關閉「繼續 / 結束」選單
+  useBackHandler(showStopMenu, () => setShowStopMenu(false), 40);
   const size = timer.running ? RUN_SIZE : IDLE_SIZE;
   const anchor = clampAnchor(pos.x, pos.y, size);
   const left = anchor.x - size.w;

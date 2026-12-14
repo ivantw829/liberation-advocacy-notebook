@@ -1,9 +1,11 @@
 import { Megaphone } from "lucide-react";
 import type { Announcement } from "@/config/appVersion";
 import { t } from "@/lib/i18n";
+import { useBackHandler } from "@/lib/backNav";
 
 /** 開發者公告：內容來自 version.json，以純文字顯示 */
 export default function AnnouncementDialog({ announcement, onClose }: { announcement: Announcement; onClose: () => void }) {
+  useBackHandler(true, onClose, 130);
   return (
     <div className="fixed inset-0 z-[130] flex items-center justify-center bg-black/60 p-6" onClick={onClose}>
       <div

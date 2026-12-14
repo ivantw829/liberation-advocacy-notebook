@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import type { VersionInfo } from "@/config/appVersion";
 import { t } from "@/lib/i18n";
+import { useBackHandler } from "@/lib/backNav";
 
 /**
  * 有新版本時的提示：版本號、更新內容與下載按鈕
@@ -10,6 +11,7 @@ import { t } from "@/lib/i18n";
  * 會讓 fixed 定位被困在面板裡，導致對話框跑位、被裁切
  */
 export default function UpdateDialog({ info, onClose }: { info: VersionInfo; onClose: () => void }) {
+  useBackHandler(true, onClose, 130);
   return createPortal(
     <div
       className="fixed inset-0 z-[130] flex items-center justify-center bg-black/60 p-6 backdrop-blur-sm"

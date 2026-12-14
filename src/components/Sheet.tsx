@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { useBackHandler } from "@/lib/backNav";
 
 interface SheetProps {
   open: boolean;
@@ -58,6 +59,11 @@ export default function Sheet({
   onCloseRef.current = onClose;
   /** 這次點按是否從背板開始 */
   const pressedBackdrop = useRef(false);
+
+  // 返回鍵 / 返回手勢：關閉這個抽屜；不可關閉的流程則吃掉返回，避免跳離畫面遺失資料
+  useBackHandler(open, () => {
+    if (dismissible) onCloseRef.current();
+  }, zIndex);
 
   // Esc 關閉
   useEffect(() => {

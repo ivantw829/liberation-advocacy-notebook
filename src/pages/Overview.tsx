@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { ChevronRight, NotebookPen, Play, Sparkles, Square } from "lucide-react";
 import { useRecordStore } from "@/store/useRecordStore";
-import { useUIStore } from "@/store/useUIStore";
+import { useUIStore, type OverviewTab } from "@/store/useUIStore";
 import {
   dailyStats,
   sinceLast,
@@ -22,16 +22,15 @@ import { useElapsed, formatClock } from "@/hooks/useElapsed";
 const Calendar = lazy(() => import("@/pages/Calendar"));
 const Insights = lazy(() => import("@/pages/Insights"));
 
-type SubTab = "home" | "calendar" | "insights";
-
 export default function Overview() {
-  const [subTab, setSubTab] = useState<SubTab>("home");
+  const subTab = useUIStore((s) => s.overviewTab);
+  const setSubTab = useUIStore((s) => s.setOverviewTab);
 
   return (
     <div className="animate-fadeIn">
       <SubTabs
         value={subTab}
-        onChange={(k) => setSubTab(k as SubTab)}
+        onChange={(k) => setSubTab(k as OverviewTab)}
         tabs={[
           { key: "home", label: t('overview.title') },
           { key: "calendar", label: t('calendar.title') },

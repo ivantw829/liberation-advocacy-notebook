@@ -91,15 +91,69 @@ export function getLastTimerSelection(): TimerSelection {
   return { ...EMPTY_SELECTION };
 }
 
+export type OverviewTab = "home" | "calendar" | "insights";
+export type RecordTab = "new" | "history";
+
+/** 頁面導覽的一個位置（供返回鍵回到上一頁） */
+interface NavSnapshot {
+  view: ViewKey;
+  overviewTab: OverviewTab;
+  recordTab: RecordTab;
+  editingId: string | null;
+}
+
+/** 只比較與目前頁面相關的欄位：例如在「我的」頁時，總覽停在哪個子分頁不影響是否為同一頁 */
+function navKey(s: NavSnapshot): string {
+  if (s.view === "overview") return `overview:${s.overviewTab}`;
+  if (s.view === "record") return `record:${s.recordTab}:${s.editingId ?? ""}`;
+  return s.view;
+}
+
+const NAV_STACK_MAX = 20;
+
+/**
+ * 切換頁面並記錄導覽歷史：
+ * - 前往已在歷史中的頁面時，截斷到該處（來回切換不會讓歷史無限變長）
+ * - 編輯中的狀態不放進歷史，返回時不會重新打開編輯表單
+ */
+function navigate(st: UIState, patch: Partial<NavSnapshot>): Partial<UIState> {
+  const cur: NavSnapshot = {
+    view: st.view,
+    overviewTab: st.overviewTab,
+    recordTab: st.recordTab,
+    editingId: st.editingId,
+  };
+  const nextKey = navKey({ ...cur, ...patch });
+  if (nextKey === navKey(cur)) return patch;
+
+  const idx = st.navStack.findIndex((s) => navKey(s) === nextKey);
+  if (idx >= 0) return { ...patch, navStack: st.navStack.slice(0, idx) };
+
+  const prev: NavSnapshot = { ...cur, editingId: null };
+  const prevKey = navKey(prev);
+  if (prevKey === nextKey) return patch;
+  const navStack = [...st.navStack.filter((s) => navKey(s) !== prevKey), prev].slice(-NAV_STACK_MAX);
+  return { ...patch, navStack };
+}
+
+/** 是否還有上一頁可回（否則返回鍵交給系統：App 退到背景 / 瀏覽器離開） */
+export function canNavBack(st: Pick<UIState, "navStack" | "view" | "overviewTab">): boolean {
+  return st.navStack.length > 0 || st.view !== "overview" || st.overviewTab !== "home";
+}
+
 interface UIState {
   view: ViewKey;
+  /** 總覽頁目前的子分頁 */
+  overviewTab: OverviewTab;
+  /** 已造訪頁面的歷史（不含目前頁面），供返回鍵使用 */
+  navStack: NavSnapshot[];
   editingId: string | null;
   /** 進入記錄頁時是否直接展開「補錄一條」表單 */
   manualIntent: boolean;
   /** 記錄頁目前的子分頁 */
-  recordTab: "new" | "history";
+  recordTab: RecordTab;
   /** 進入編輯前所在的位置，編輯完成或取消後返回 */
-  editReturn: { view: ViewKey; recordTab: "new" | "history" } | null;
+  editReturn: { view: ViewKey; recordTab: RecordTab } | null;
   timer: TimerState;
 
   // 彈窗控制
@@ -118,7 +172,10 @@ interface UIState {
   /** 前往記錄頁並展開手動補錄表單 */
   goManualRecord: () => void;
   consumeManualIntent: () => void;
-  setRecordTab: (tab: "new" | "history") => void;
+  setRecordTab: (tab: RecordTab) => void;
+  setOverviewTab: (tab: OverviewTab) => void;
+  /** 回到上一頁；沒有上一頁時回傳 false */
+  navBack: () => boolean;
   /** 結束編輯（儲存或取消），回到進入編輯前的頁面 */
   finishEditing: () => void;
   /** 前往記錄頁的「歷史」分頁 */
@@ -141,6 +198,8 @@ interface UIState {
 
 export const useUIStore = create<UIState>((set, get) => ({
   view: "overview",
+  overviewTab: "home",
+  navStack: [],
   editingId: null,
   manualIntent: false,
   recordTab: "new",
@@ -154,24 +213,41 @@ export const useUIStore = create<UIState>((set, get) => ({
   detailRecordId: null,
   lockVerified: false,
 
-  setView: (v) => set({ view: v, editingId: null }),
+  // 從底部導覽進總覽一律回到「首頁」子分頁
+  setView: (v) =>
+    set((st) => navigate(st, v === "overview" ? { view: v, editingId: null, overviewTab: "home" } : { view: v, editingId: null })),
   goRecord: (editingId = null) =>
     set((st) => ({
-      view: "record",
-      editingId,
-      recordTab: "new",
+      ...navigate(st, { view: "record", editingId, recordTab: "new" }),
       editReturn: editingId ? { view: st.view, recordTab: st.recordTab } : null,
     })),
   finishEditing: () =>
     set((st) => ({
-      editingId: null,
+      ...navigate(st, {
+        editingId: null,
+        view: st.editReturn?.view ?? "record",
+        recordTab: st.editReturn?.recordTab ?? "new",
+      }),
       editReturn: null,
-      view: st.editReturn?.view ?? "record",
-      recordTab: st.editReturn?.recordTab ?? "new",
     })),
-  goManualRecord: () => set({ view: "record", editingId: null, manualIntent: true, recordTab: "new" }),
-  setRecordTab: (tab) => set({ recordTab: tab }),
-  goHistory: () => set({ view: "record", editingId: null, recordTab: "history" }),
+  goManualRecord: () =>
+    set((st) => ({ ...navigate(st, { view: "record", editingId: null, recordTab: "new" }), manualIntent: true })),
+  setRecordTab: (tab) => set((st) => navigate(st, { recordTab: tab })),
+  setOverviewTab: (tab) => set((st) => navigate(st, { overviewTab: tab })),
+  goHistory: () => set((st) => navigate(st, { view: "record", editingId: null, recordTab: "history" })),
+  navBack: () => {
+    const st = get();
+    const prev = st.navStack[st.navStack.length - 1];
+    if (prev) {
+      set({ ...prev, editingId: null, editReturn: null, manualIntent: false, navStack: st.navStack.slice(0, -1) });
+      return true;
+    }
+    if (canNavBack(st)) {
+      set({ view: "overview", overviewTab: "home", editingId: null, editReturn: null, manualIntent: false });
+      return true;
+    }
+    return false;
+  },
   consumeManualIntent: () => set({ manualIntent: false }),
 
   openDetail: (id) => set({ detailRecordId: id }),
