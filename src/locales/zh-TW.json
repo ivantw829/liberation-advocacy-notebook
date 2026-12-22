@@ -164,7 +164,7 @@
     "dayTooltip": "{0} 次",
     "timerHint": "時長自動記錄",
     "manualEntry": "補錄一筆",
-    "manualEntryHint": "忘了計時也沒關係"
+    "manualEntryHint": "事後再補也行"
   },
   "history": {
     "summary": "共 {0} 次 · 累計 {1} · 平均 {2}",

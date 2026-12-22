@@ -2,31 +2,18 @@
 <html lang="zh-TW">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#15131A" />
     <title>找不到頁面｜解放倡議手帳</title>
-    <script>
-      // GitHub Pages SPA fallback：自訂網域（liberate.asdtw.org）導回網站根目錄；
-      // 舊的 *.github.io 專案子路徑（base="/LUVSIC/"）則導回專案根路徑
-      (function () {
-        try {
-          if (!/\.github\.io$/i.test(window.location.hostname)) {
-            window.location.replace(window.location.origin + '/' + (window.location.search || '') + (window.location.hash || ''));
-            return;
-          }
-          var pathSegments = window.location.pathname.split('/').filter(Boolean);
-          var projectName = pathSegments[0] || 'LUVSIC';
-          if (!/^[A-Za-z0-9_.-]+$/.test(projectName)) projectName = 'LUVSIC';
-          var target = window.location.origin + '/' + projectName + '/' + (window.location.search || '') + (window.location.hash || '');
-          window.location.replace(target);
-        } catch (e) {
-          try {
-            window.location.href = window.location.origin + '/LUVSIC/';
-          } catch (_) {}
-        }
-      })();
-    </script>
+    <style>
+      body { display: grid; place-content: center; min-height: 100vh; margin: 0; padding: 1.5rem; background: #15131a; color: #ede7e0; font: 1.05rem/1.8 system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; text-align: center; }
+      h1 { margin: 0; font-size: 1.5rem; }
+      a { color: #f2c9a8; }
+    </style>
   </head>
   <body>
-    <p>Redirecting…</p>
+    <h1>找不到這個頁面</h1>
+    <p>網址可能有誤，或頁面已經移除。<br /><a href="/">回到解放倡議手帳</a>，或<a href="/intro/">看介紹與使用說明</a>。</p>
   </body>
 </html>
