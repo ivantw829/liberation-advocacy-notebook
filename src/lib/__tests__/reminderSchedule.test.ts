@@ -9,7 +9,7 @@ const reminder = (patch: Partial<ReminderConfig>): ReminderConfig => ({ ...DEFAU
 describe("buildNativeSchedules", () => {
   it("每天與每週都用 on 排程，不使用會算錯週期的 at + repeats", () => {
     const daily = buildNativeSchedules(reminder({ time: "22:05" }), 0, Date.now());
-    expect(daily).toEqual([{ id: 1001, schedule: { on: { hour: 22, minute: 5 }, allowWhileIdle: true } }]);
+    expect(daily).toEqual([{ id: 1001, schedule: { on: { hour: 22, minute: 5, second: 0 }, allowWhileIdle: true } }]);
   });
 
   it("每週：星期換算成外掛的 1=週日 … 7=週六", () => {

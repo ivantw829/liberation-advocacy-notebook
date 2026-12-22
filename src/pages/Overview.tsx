@@ -55,10 +55,17 @@ function HomeContent() {
   const openDetail = useUIStore((s) => s.openDetail);
 
   const [now, setNow] = useState<number>(() => Date.now());
+  // 每分鐘、回到前景、紀錄有變動時更新「現在」，跨過午夜後日期與今日統計才會跟著換
   useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 60000);
-    return () => clearInterval(timer);
-  }, []);
+    const refresh = () => setNow(Date.now());
+    refresh();
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [records]);
   const nowDate = useMemo(() => new Date(now), [now]);
   const today = useMemo(() => todayStats(records, nowDate), [records, nowDate]);
   const week = useMemo(() => dailyStats(records, 7, nowDate), [records, nowDate]);

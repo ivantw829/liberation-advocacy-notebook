@@ -5,7 +5,8 @@ import type { ReminderConfig } from "@/types";
  *
  * 原生端不可使用 `schedule: { at, repeats: true }`：外掛會把「現在到首次觸發的間隔」
  * 當成重複週期（LocalNotificationManager.triggerScheduledNotification），
- * 21:50 設定 22:00 的提醒就會變成每 10 分鐘響一次。每天 / 每週一律用 `on`（類 cron）。
+ * 21:50 設定 22:00 的提醒就會變成每 10 分鐘響一次。每天 / 每週一律用 `on`（類 cron），
+ * 並指定 second: 0，否則外掛會沿用排程當下的秒數。
  */
 
 export const ID_DAILY = 1001;
@@ -20,7 +21,7 @@ const WEB_GRACE_MS = 5 * 60_000;
 export interface ReminderSchedule {
   id: number;
   schedule:
-    | { on: { weekday?: number; hour: number; minute: number }; allowWhileIdle: true }
+    | { on: { weekday?: number; hour: number; minute: number; second: 0 }; allowWhileIdle: true }
     | { at: Date; allowWhileIdle: true };
 }
 
@@ -52,12 +53,12 @@ export function buildNativeSchedules(reminder: ReminderConfig, anchor: number, n
   }
   const [hour, minute] = parseTime(reminder.time);
   if (reminder.mode === "daily") {
-    return [{ id: ID_DAILY, schedule: { on: { hour, minute }, allowWhileIdle: true } }];
+    return [{ id: ID_DAILY, schedule: { on: { hour, minute, second: 0 }, allowWhileIdle: true } }];
   }
   return reminder.weekdays.map((w) => ({
     id: ID_WEEKLY_BASE + w,
     // 外掛的 weekday 為 1=週日 … 7=週六，本 App 為 0=週日 … 6=週六
-    schedule: { on: { weekday: w + 1, hour, minute }, allowWhileIdle: true },
+    schedule: { on: { weekday: w + 1, hour, minute, second: 0 }, allowWhileIdle: true },
   }));
 }
 

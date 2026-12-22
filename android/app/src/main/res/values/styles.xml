@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- 狀態列、導覽列後方與網頁載入前的底色，與 App 的 ink-950 一致 -->
+        <item name="android:windowBackground">@color/app_background</item>
     </style>
 
 
