@@ -82,13 +82,22 @@ public class FloatingTimerService extends Service {
             if (elapsed < 0) elapsed = 0;
             if (timeText != null) {
                 long totalSec = elapsed / 1000;
-                timeText.setText(String.format(java.util.Locale.US,
-                        "%02d:%02d", totalSec / 60, totalSec % 60));
+                timeText.setText(formatClock(totalSec));
             }
             // 對齊到下一個整秒再更新：顯示只到秒，避免多餘的重繪與喚醒
             handler.postDelayed(this, 1000 - (elapsed % 1000));
         }
     };
+
+    /** 與 App 內一致：MM:SS，超過一小時為 H:MM:SS */
+    private static String formatClock(long totalSec) {
+        long h = totalSec / 3600;
+        long m = (totalSec % 3600) / 60;
+        long s = totalSec % 60;
+        return h > 0
+                ? String.format(java.util.Locale.US, "%d:%02d:%02d", h, m, s)
+                : String.format(java.util.Locale.US, "%02d:%02d", m, s);
+    }
 
     @Override
     public IBinder onBind(Intent intent) {

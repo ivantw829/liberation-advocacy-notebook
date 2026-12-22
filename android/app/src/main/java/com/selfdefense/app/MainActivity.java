@@ -9,7 +9,7 @@ import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
 
-    /** 深鏈 scheme：供懸浮窗計時、計時通知等本機入口拉起 App */
+    /** 深鏈 scheme：供懸浮窗計時、計時通知、主畫面捷徑等本機入口拉起 App */
     private static final String DEEPLINK_SCHEME = "com.selfdefense.app";
 
     @Override
@@ -17,7 +17,9 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(FileSavePlugin.class);
         registerPlugin(BackgroundKeepAlivePlugin.class);
         registerPlugin(FloatingTimerPlugin.class);
+        registerPlugin(ScreenSecurityPlugin.class);
         super.onCreate(savedInstanceState);
+        AppShortcuts.publish(this);
         // 冷啟動若由深鏈拉起（懸浮窗/通知），launch intent 裡帶 data
         handleDeepLinkIntent(getIntent());
     }
@@ -36,6 +38,8 @@ public class MainActivity extends BridgeActivity {
      */
     private void handleDeepLinkIntent(Intent intent) {
         if (intent == null) return;
+        // 從「最近使用」重新開啟時，系統會重送最初的 intent；舊的捷徑或懸浮窗動作不應再執行一次
+        if ((intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return;
         Uri uri = intent.getData();
         if (uri == null) return;
         if (!DEEPLINK_SCHEME.equals(uri.getScheme())) return;

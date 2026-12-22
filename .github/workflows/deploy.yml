@@ -12,11 +12,14 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # 不中途取消：避免 Release 已建立但 APK 還沒上傳
+  cancel-in-progress: false
 
 jobs:
   build-pwa:
     runs-on: ubuntu-latest
+    outputs:
+      need_release: ${{ steps.release.outputs.needed }}
     steps:
       - uses: actions/checkout@v7
 
@@ -32,8 +35,25 @@ jobs:
       - name: Type check & Lint
         run: npm run check && npm run lint
 
+      - name: Test
+        run: npm test
+
       - name: Build PWA
         run: npm run build
+
+      # 這個版本的 Release 已有 APK 就不再重建，已發布的檔案不會被之後的提交覆寫
+      - name: Check whether this version is already released
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(jq -r '.version' public/version.json)"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx liberate.apk; then
+            echo "$TAG 已發布，略過 APK 建置"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Upload dist artifact
         uses: actions/upload-artifact@v7
@@ -46,19 +66,9 @@ jobs:
         with:
           path: dist
 
-  deploy-pwa:
-    needs: build-pwa
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
-
   build-and-release-apk:
     needs: build-pwa
+    if: needs.build-pwa.outputs.need_release == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -105,14 +115,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x android/gradlew
 
-      - name: Build debug APK (fixed signing)
-        run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
+      - name: Build release APK (fixed signing)
+        run: cd android && ./gradlew assembleRelease --no-daemon --stacktrace
         env:
           ANDROID_HOME: ${{ env.ANDROID_HOME }}
           ANDROID_SDK_ROOT: ${{ env.ANDROID_HOME }}
 
       - name: Copy and rename APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk liberate.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk liberate.apk
 
       - name: Read version and notes from version.json
         id: read_info
@@ -124,12 +134,26 @@ jobs:
           echo "$NOTES" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
-      - name: Create or update GitHub Release and upload APK
+      - name: Create GitHub Release and upload APK
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.read_info.outputs.VERSION }}
+          target_commitish: ${{ github.sha }}
           name: v${{ steps.read_info.outputs.VERSION }}
           body: ${{ steps.read_info.outputs.NOTES }}
           files: liberate.apk
           generate_release_notes: false
           fail_on_unmatched_files: true
+
+  deploy-pwa:
+    # 網站（含 version.json）最後才上線：App 看到更新提示時，APK 一定已經可以下載
+    needs: [build-pwa, build-and-release-apk]
+    if: ${{ !cancelled() && needs.build-pwa.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.build-and-release-apk.result) }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
