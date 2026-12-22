@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { safeStorage } from "@/lib/safeStorage";
 
 /** 可選頭像 emoji 列表（擴展到 36 個） */
 export const AVATAR_OPTIONS = [
@@ -33,7 +34,7 @@ export const useProfileStore = create<ProfileState>()(
     }),
     {
       name: "zwba_profile",
-      storage: createJSONStorage(() => localStorage),
+      storage: createJSONStorage(() => safeStorage),
       // 只持久化暱稱與頭像，舊版遺留的雲端/社交欄位於下次寫入時自然清除
       partialize: (s) => ({ name: s.name, avatar: s.avatar }),
     },

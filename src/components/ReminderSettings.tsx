@@ -6,7 +6,7 @@ import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { weekdayShortByIndex } from "@/lib/date";
 import type { ReminderMode } from "@/types";
-
+import Switch from "@/components/Switch";
 
 /** 星期選擇器順序：週一 → 週日（值為 Date.getDay()，0=週日） */
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
@@ -51,11 +51,11 @@ export default function ReminderSettings() {
 
   const handleTest = async () => {
     if (permission !== "granted") {
-      toast(t("reminder.sendTest"), "warn");
+      toast(t("reminder.permissionNotGranted"), "warn");
       return;
     }
-    await fire(`${t("app.name")} · ${t("reminder.sendTest")}`, t("reminder.sendTest"));
-    toast(t("reminder.sendTest"), "success");
+    await fire(t("reminder.testTitle"), t("reminder.testBody"), reminder.sound);
+    toast(t("reminder.testSent"), "success");
   };
 
   const toggleWeekday = (w: number) => {
@@ -83,23 +83,7 @@ export default function ReminderSettings() {
           </div>
         </div>
 
-        <button
-          onClick={handleToggleEnabled}
-          role="switch"
-          aria-checked={reminder.enabled}
-          aria-label={reminder.enabled ? t("common.close") : t("reminder.title")}
-          className={cn(
-            "relative h-7 w-12 shrink-0 appearance-none rounded-full border-0 p-0 transition-colors",
-            reminder.enabled ? "bg-amber" : "bg-ink-700",
-          )}
-        >
-          <span
-            className={cn(
-              "absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform",
-              reminder.enabled ? "translate-x-5" : "translate-x-0",
-            )}
-          />
-        </button>
+        <Switch checked={reminder.enabled} onChange={() => void handleToggleEnabled()} label={t("reminder.title")} />
       </div>
 
       {reminder.enabled && (
@@ -118,6 +102,7 @@ export default function ReminderSettings() {
                   <button
                     key={opt.value}
                     onClick={() => setReminder({ mode: opt.value })}
+                    aria-pressed={active}
                     className={cn(
                       "flex flex-col items-center gap-1 rounded-lg border py-2 text-xs transition-colors",
                       active
@@ -142,8 +127,10 @@ export default function ReminderSettings() {
               </div>
               <input
                 type="time"
+                aria-label={t("reminder.time")}
                 value={reminder.time}
-                onChange={(e) => setReminder({ time: e.target.value })}
+                // 清空時間欄位時 value 為空字串，保留原本的時間
+                onChange={(e) => e.target.value && setReminder({ time: e.target.value })}
                 className="rounded-lg border border-line bg-ink-800 px-3 py-1.5 text-right font-mono text-amber-glow outline-none focus:border-amber/50 [color-scheme:dark]"
               />
             </div>
@@ -163,6 +150,8 @@ export default function ReminderSettings() {
                     <button
                       key={w}
                       onClick={() => toggleWeekday(w)}
+                      aria-pressed={active}
+                      aria-label={t("date.weekdayLabel", weekdayShortByIndex(w))}
                       className={cn(
                         "h-9 flex-1 rounded-lg border text-xs transition-colors",
                         active
@@ -191,6 +180,7 @@ export default function ReminderSettings() {
               <div className="flex items-center gap-2">
                 <input
                   type="number"
+                  aria-label={t("reminder.intervalHours")}
                   min={1}
                   max={720}
                   value={reminder.intervalHours}
@@ -211,23 +201,7 @@ export default function ReminderSettings() {
               {reminder.sound ? <Volume2 size={15} /> : <VolumeX size={15} />}
               {t("reminder.sound")}
             </div>
-            <button
-              onClick={() => setReminder({ sound: !reminder.sound })}
-              role="switch"
-              aria-checked={reminder.sound}
-              aria-label={reminder.sound ? t("common.close") : t("reminder.sound")}
-              className={cn(
-                "relative h-6 w-11 shrink-0 appearance-none rounded-full border-0 p-0 transition-colors",
-                reminder.sound ? "bg-amber" : "bg-ink-700",
-              )}
-            >
-              <span
-                className={cn(
-                  "absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
-                  reminder.sound ? "translate-x-5" : "translate-x-0",
-                )}
-              />
-            </button>
+            <Switch checked={reminder.sound} onChange={() => setReminder({ sound: !reminder.sound })} label={t("reminder.sound")} />
           </div>
 
           {/* 測試 */}
@@ -257,7 +231,7 @@ export default function ReminderSettings() {
               {t("reminder.requestPermission")}
             </button>
           )}
-          <p className="text-[11px] leading-relaxed text-muted/80">
+          <p className="text-[11px] leading-relaxed text-muted">
             {isNative
               ? t("reminder.backgroundDelivery")
               : t("reminder.browserNote")}

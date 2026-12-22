@@ -16,6 +16,7 @@ import WeekBars from "@/components/charts/WeekBars";
 import RecordItem from "@/components/RecordItem";
 import SubTabs from "@/components/SubTabs";
 import PageLoading from "@/components/PageLoading";
+import BackupReminder from "@/components/BackupReminder";
 import { useElapsed, formatClock } from "@/hooks/useElapsed";
 
 // 子頁面按需載入，縮小首屏 bundle（離線時由 Service Worker 預快取提供）
@@ -50,11 +51,8 @@ function HomeContent() {
   const records = useRecordStore((s) => s.records);
   const goManualRecord = useUIStore((s) => s.goManualRecord);
   const openTimerStart = useUIStore((s) => s.openTimerStart);
-  const finishTimer = useUIStore((s) => s.finishTimer);
-  const timer = useUIStore((s) => s.timer);
   const goHistory = useUIStore((s) => s.goHistory);
   const openDetail = useUIStore((s) => s.openDetail);
-  const elapsed = useElapsed(timer.running ? timer.startTime : null);
 
   const [now, setNow] = useState<number>(() => Date.now());
   useEffect(() => {
@@ -93,35 +91,11 @@ function HomeContent() {
         )}
       </header>
 
+      <BackupReminder now={now} />
+
       {/* 主要操作：開始計時 / 補錄 */}
       <section className="grid grid-cols-2 gap-3">
-        {timer.running ? (
-          <button
-            onClick={finishTimer}
-            className="group flex min-w-0 items-center gap-3 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-left transition-colors hover:bg-red-500/15"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-400 text-red-950">
-              <Square size={16} fill="currentColor" />
-            </span>
-            <span className="min-w-0">
-              <span className="stat-number block text-xl leading-tight text-red-50">{formatClock(elapsed)}</span>
-              <span className="block truncate text-xs text-red-200/80">{t("floatingTimer.finishRecord")}</span>
-            </span>
-          </button>
-        ) : (
-          <button
-            onClick={openTimerStart}
-            className="group flex min-w-0 items-center gap-3 rounded-2xl border border-amber/40 bg-gradient-to-br from-amber/20 to-amber/[0.05] p-4 text-left transition-all hover:border-amber/60 hover:shadow-glow active:scale-[0.99]"
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber text-ink-950 shadow-glow transition-transform group-hover:scale-105">
-              <Play size={18} fill="currentColor" className="ml-0.5" />
-            </span>
-            <span className="min-w-0">
-              <span className="block font-medium leading-tight text-cream">{t("timerStart.start")}</span>
-              <span className="mt-0.5 block truncate text-xs text-muted">{t("overview.timerHint")}</span>
-            </span>
-          </button>
-        )}
+        <TimerButton />
         <button
           onClick={goManualRecord}
           className="group flex min-w-0 items-center gap-3 rounded-2xl border border-line bg-ink-850/70 p-4 text-left transition-colors hover:border-mist/30 active:scale-[0.99]"
@@ -215,5 +189,44 @@ function HomeContent() {
         )}
       </section>
     </div>
+  );
+}
+
+/** 計時按鈕獨立成元件：計時中每秒只重繪這顆按鈕，不重繪整個總覽頁 */
+function TimerButton() {
+  const timer = useUIStore((s) => s.timer);
+  const openTimerStart = useUIStore((s) => s.openTimerStart);
+  const finishTimer = useUIStore((s) => s.finishTimer);
+  const elapsed = useElapsed(timer.running ? timer.startTime : null);
+
+  if (timer.running) {
+    return (
+      <button
+        onClick={finishTimer}
+        className="group flex min-w-0 items-center gap-3 rounded-2xl border border-red-400/40 bg-red-500/10 p-4 text-left transition-colors hover:bg-red-500/15"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-400 text-red-950">
+          <Square size={16} fill="currentColor" />
+        </span>
+        <span className="min-w-0">
+          <span className="stat-number block text-xl leading-tight text-red-50">{formatClock(elapsed)}</span>
+          <span className="block truncate text-xs text-red-200/80">{t("floatingTimer.finishRecord")}</span>
+        </span>
+      </button>
+    );
+  }
+  return (
+    <button
+      onClick={openTimerStart}
+      className="group flex min-w-0 items-center gap-3 rounded-2xl border border-amber/40 bg-gradient-to-br from-amber/20 to-amber/[0.05] p-4 text-left transition-all hover:border-amber/60 hover:shadow-glow active:scale-[0.99]"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber text-ink-950 shadow-glow transition-transform group-hover:scale-105">
+        <Play size={18} fill="currentColor" className="ml-0.5" />
+      </span>
+      <span className="min-w-0">
+        <span className="block font-medium leading-tight text-cream">{t("timerStart.start")}</span>
+        <span className="mt-0.5 block truncate text-xs text-muted">{t("overview.timerHint")}</span>
+      </span>
+    </button>
   );
 }

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { useRecordStore } from "@/store/useRecordStore";
 import { useUIStore } from "@/store/useUIStore";
-import { addDays, isSameDay, weekdayShort, weekdayLabel, monthShort, formatDateCN, formatTime, formatDuration } from "@/lib/date";
+import { addDays, addMonths, isSameDay, weekdayShort, weekdayLabel, monthShort, formatDateCN, formatTime, formatDuration } from "@/lib/date";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
 import Sheet from "@/components/Sheet";
@@ -87,7 +87,7 @@ export default function Calendar() {
   /** ============ 年視圖（熱力月圖） ============ */
   const yearMonths = useMemo(() => {
     const year = anchorDate.getFullYear();
-    const months: { ts: number; monthNum: number; days: { ts: number; dayNum: number }[] }[] = [];
+    const months: { ts: number; monthNum: number; leading: number; days: { ts: number; dayNum: number }[] }[] = [];
     for (let m = 0; m < 12; m++) {
       const first = new Date(year, m, 1);
       first.setHours(0, 0, 0, 0);
@@ -101,6 +101,8 @@ export default function Calendar() {
       months.push({
         ts: first.getTime(),
         monthNum: m + 1,
+        // 週一開始的網格，1 號前要空幾格
+        leading: (first.getDay() + 6) % 7,
         days,
       });
     }
@@ -112,15 +114,8 @@ export default function Calendar() {
 
   /** 向前/向後翻頁 */
   const shift = (dir: number) => {
-    const d = new Date(anchorDate);
-    if (viewMode === "week") {
-      d.setDate(d.getDate() + 7 * dir);
-    } else if (viewMode === "month") {
-      d.setMonth(d.getMonth() + dir);
-    } else {
-      d.setFullYear(d.getFullYear() + dir);
-    }
-    setAnchor(d.getTime());
+    if (viewMode === "week") setAnchor(addDays(anchor, 7 * dir));
+    else setAnchor(addMonths(anchor, viewMode === "month" ? dir : 12 * dir));
   };
 
   const gotoToday = () => setAnchor(Date.now());
@@ -293,9 +288,9 @@ export default function Calendar() {
                   aria-current={isToday ? "date" : undefined}
                 >
                   <div className="w-full text-center">
-                    <div className="text-[10px] text-muted/80">{monthShort(c.monthNum)}</div>
+                    <div className="text-[10px] text-muted">{monthShort(c.monthNum)}</div>
                     <div className="text-xl font-medium leading-tight">{c.dayNum}</div>
-                    <div className="text-[10px] text-muted/80">{weekdayShort(new Date(c.ts))}</div>
+                    <div className="text-[10px] text-muted">{weekdayShort(new Date(c.ts))}</div>
                   </div>
                   {info && info.count > 0 && (
                     <div className="w-full space-y-1 text-center">
@@ -322,6 +317,7 @@ export default function Calendar() {
                 <MonthSummary days={m.days} dayMap={dayMap} />
               </div>
               <div className="grid grid-cols-7 gap-0.5">
+                {m.leading > 0 && <span style={{ gridColumn: `span ${m.leading}` }} aria-hidden />}
                 {m.days.map((d) => {
                   const info = dayMap.get(d.ts);
                   const lv = intensity(info?.count ?? 0);
@@ -331,7 +327,8 @@ export default function Calendar() {
                     <button
                       key={d.ts}
                       onClick={() => openDay(d.ts)}
-                      title={info ? t("calendar.dayWithRecords", d.dayNum, info.count) : t("calendar.dayWithoutRecords", d.dayNum)}
+                      aria-label={`${monthShort(m.monthNum)}${info ? t("calendar.dayWithRecords", d.dayNum, info.count) : t("calendar.dayWithoutRecords", d.dayNum)}`}
+                      aria-current={isToday ? "date" : undefined}
                       className={cn(
                         "aspect-square rounded-[4px] text-[9px] transition-all",
                         lv === 0 && "bg-ink-800/50 text-transparent",
@@ -381,7 +378,7 @@ function WeekHeader() {
           key={l}
           className={cn(
             "text-center text-[11px] font-medium",
-            i >= 5 ? "text-mist" : "text-muted/70",
+            i >= 5 ? "text-mist" : "text-muted",
           )}
         >
           {l}
@@ -432,7 +429,7 @@ function MonthSummary({
   return (
     <div className="text-right text-[10px]">
       <div className="text-amber-glow">{t("calendar.timesUnit", count)}</div>
-      <div className="text-muted/80">{Math.round(total)}{t("calendar.minuteUnit")}</div>
+      <div className="text-muted">{Math.round(total)}{t("calendar.minuteUnit")}</div>
     </div>
   );
 }
@@ -486,7 +483,7 @@ function DayDetailDrawer({
               <div className="min-w-0 flex-1">
                 <div className="text-sm text-cream">{formatDuration(r.duration)}</div>
                 <RecordTags {...r} className="mt-1" />
-                {r.note && <p className="mt-1 truncate text-xs text-muted/80">{r.note}</p>}
+                {r.note && <p className="mt-1 truncate text-xs text-muted">{r.note}</p>}
               </div>
               <ChevronRight size={16} className="shrink-0 text-muted transition-colors group-hover:text-amber-glow" />
             </button>

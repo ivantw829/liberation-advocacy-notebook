@@ -270,7 +270,7 @@ export default function Profile() {
 
       <div className="pb-4 text-center">
         <p className="font-display text-sm text-muted">{t("app.name")}</p>
-        <p className="text-[11px] text-muted/70">{t("app.subtitle")}</p>
+        <p className="text-[11px] text-muted">{t("app.subtitle")}</p>
       </div>
     </div>
     </div>

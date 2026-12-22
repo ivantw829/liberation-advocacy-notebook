@@ -1,3 +1,5 @@
+import { t } from "@/lib/i18n";
+
 interface ScoreRingProps {
   score: number; // 0-100
   size?: number;
@@ -10,7 +12,7 @@ export default function ScoreRing({ score, size = 120 }: ScoreRingProps) {
   const offset = c - (score / 100) * c;
 
   return (
-    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+    <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }} role="img" aria-label={t("insights.scoreLabel", score)}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#2A2630" strokeWidth={stroke} />
         <circle

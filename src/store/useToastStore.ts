@@ -3,6 +3,8 @@ import { create } from "zustand";
 export interface ToastAction {
   label: string;
   onAction: () => void;
+  /** 停留時間（毫秒），預設 5 秒 */
+  durationMs?: number;
 }
 
 interface ToastItem {
@@ -24,7 +26,7 @@ export const useToastStore = create<ToastState>((set) => ({
     const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
     set((state) => ({ toasts: [...state.toasts, { id, message, tone, action }] }));
     // 帶操作按鈕的 toast 留 5 秒，普通 toast 留 2.6 秒
-    const duration = action ? 5000 : 2600;
+    const duration = action ? (action.durationMs ?? 5000) : 2600;
     setTimeout(() => {
       set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) }));
     }, duration);

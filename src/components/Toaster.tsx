@@ -14,7 +14,7 @@ export default function Toaster() {
 
   return (
     <div
-      className="pointer-events-none fixed inset-x-0 top-0 z-[150] flex flex-col items-center gap-2 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[190] flex flex-col items-center gap-2 px-4 pt-[calc(env(safe-area-inset-top,0px)+0.75rem)]"
       role="status"
       aria-live="polite"
     >

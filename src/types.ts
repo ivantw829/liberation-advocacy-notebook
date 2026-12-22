@@ -25,7 +25,7 @@ export type ReminderMode = "daily" | "weekly" | "interval";
 
 export interface ReminderConfig {
   enabled: boolean;
-  sound: boolean; // 是否播放提示音
+  sound: boolean; // 是否播放提示音（Android 以不同通知頻道實作）
   mode: ReminderMode; // 提醒頻率模式
   time: string; // "HH:mm" 格式，daily / weekly 模式用
   weekdays: number[]; // weekly 模式：0=週日,1=週一...6=週六
@@ -43,6 +43,8 @@ export interface LockConfig {
   enabled: boolean;
   /** 4~8 位數字密碼（SHA-256 hex 摘要存儲，不保存明文） */
   passwordHash?: string;
+  /** 退到背景超過幾秒後重新上鎖：0 = 立即，null = 只在重新開啟 App 時；v10 新增 */
+  autoLockSeconds: number | null;
 }
 
 export interface Settings {

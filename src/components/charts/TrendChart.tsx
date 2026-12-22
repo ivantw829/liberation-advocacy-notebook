@@ -1,5 +1,6 @@
 import type { DayCount } from "@/lib/stats";
 import { formatDateShort } from "@/lib/date";
+import { t } from "@/lib/i18n";
 
 interface TrendChartProps {
   data: DayCount[]; // 近 30 天
@@ -11,6 +12,8 @@ export default function TrendChart({ data }: TrendChartProps) {
   const padX = 8;
   const padY = 16;
   const max = Math.max(1, ...data.map((d) => d.count));
+  const total = data.reduce((sum, d) => sum + d.count, 0);
+  const summary = t("insights.trendSummary", data.length, total, Math.max(0, ...data.map((d) => d.count)));
 
   const stepX = (width - padX * 2) / Math.max(1, data.length - 1);
   const points = data.map((d, i) => {
@@ -30,7 +33,7 @@ export default function TrendChart({ data }: TrendChartProps) {
 
   return (
     <div className="w-full">
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full" preserveAspectRatio="none">
+      <svg viewBox={`0 0 ${width} ${height}`} className="w-full" preserveAspectRatio="none" role="img" aria-label={summary}>
         <defs>
           <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="rgb(var(--accent))" stopOpacity="0.35" />

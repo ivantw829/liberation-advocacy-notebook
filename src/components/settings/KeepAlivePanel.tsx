@@ -144,7 +144,7 @@ export default function KeepAlivePanel() {
           <li>{t("keepalive.romGuide3")}</li>
           <li>{t("keepalive.romGuide4")}</li>
         </ul>
-        <div className="pt-2 text-[11px] text-muted/80">
+        <div className="pt-2 text-[11px] text-muted">
           {t("keepalive.romGuideNote")}
         </div>
       </div>

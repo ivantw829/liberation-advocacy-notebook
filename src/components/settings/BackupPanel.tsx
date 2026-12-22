@@ -2,10 +2,14 @@ import { useRef, useState } from "react";
 import { FileSpreadsheet, FileJson, Upload, Trash2, ChevronRight, HardDrive } from "lucide-react";
 import { useRecordStore } from "@/store/useRecordStore";
 import { toast } from "@/store/useToastStore";
-import { exportRecordsXls } from "@/lib/exportExcel";
-import { exportBackupJson, importBackupFile } from "@/lib/backup";
+import { exportRecordsXlsx } from "@/lib/exportExcel";
+import { exportBackupJson, readBackupFile } from "@/lib/backup";
+import type { ParsedBackup } from "@/lib/backupFormat";
+import { formatDateCN } from "@/lib/date";
+import { useBackupStore } from "@/store/useBackupStore";
 import { t } from "@/lib/i18n";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import ImportDialog from "@/components/settings/ImportDialog";
 
 /** 資料備份：匯出 Excel / JSON、匯入 JSON，以及清空全部記錄 */
 export default function BackupPanel() {
@@ -13,23 +17,26 @@ export default function BackupPanel() {
   const clearAll = useRecordStore((s) => s.clearAll);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [incoming, setIncoming] = useState<ParsedBackup | null>(null);
+  const lastBackupAt = useBackupStore((s) => s.lastBackupAt);
 
-  const handleExportXls = async () => {
+  const handleExportXlsx = async () => {
     if (records.length === 0) {
       toast(t("settings.dataExport.noRecordsToExport"), "warn");
       return;
     }
     try {
-      await exportRecordsXls(records);
-      toast(t("settings.dataExport.exportSuccess"), "success");
-    } catch {
+      await exportRecordsXlsx(records);
+      toast(t("settings.dataExport.exportExcelSuccess"), "success");
+    } catch (err) {
+      console.error(err);
       toast(t("settings.dataExport.exportFailed"), "warn");
     }
   };
-  const handleImportJson = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImportJson = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (file) void importBackupFile(file);
+    if (file) setIncoming(await readBackupFile(file));
   };
 
   return (
@@ -39,21 +46,26 @@ export default function BackupPanel() {
         <div className="min-w-0">
           <p className="text-sm text-cream">{t("settings.dataExport.exportableCount", records.length)}</p>
           <p className="mt-1 text-xs leading-relaxed text-muted">{t("insights.localOnlyWarning")}</p>
+          <p className="mt-1 text-xs text-muted">
+            {lastBackupAt
+              ? t("settings.dataExport.lastBackup", formatDateCN(new Date(lastBackupAt)))
+              : t("settings.dataExport.neverBackedUp")}
+          </p>
         </div>
       </div>
 
       <div>
         <p className="label-eyebrow mb-2 px-1">{t("settings.dataExport.exportSection")}</p>
         <div className="divide-y divide-line/50 overflow-hidden rounded-2xl border border-line bg-ink-850/60">
-          <ActionRow icon={<FileJson size={17} />} label={t("settings.dataExport.exportJson")} desc={t("settings.dataExport.exportJsonDesc")} onClick={() => void exportBackupJson(records)} />
-          <ActionRow icon={<FileSpreadsheet size={17} />} label={t("settings.dataExport.exportExcel")} desc={t("settings.dataExport.exportExcelDesc")} onClick={handleExportXls} />
+          <ActionRow icon={<FileJson size={17} />} label={t("settings.dataExport.exportJson")} desc={t("settings.dataExport.exportJsonDesc")} onClick={() => void exportBackupJson()} />
+          <ActionRow icon={<FileSpreadsheet size={17} />} label={t("settings.dataExport.exportExcel")} desc={t("settings.dataExport.exportExcelDesc")} onClick={() => void handleExportXlsx()} />
           <ActionRow icon={<Upload size={17} />} label={t("settings.dataExport.importJson")} desc={t("settings.dataExport.importJsonDesc")} onClick={() => fileInputRef.current?.click()} />
         </div>
         <input
           ref={fileInputRef}
           type="file"
           accept=".json,application/json"
-          onChange={handleImportJson}
+          onChange={(e) => void handleImportJson(e)}
           className="hidden"
         />
       </div>
@@ -69,6 +81,8 @@ export default function BackupPanel() {
           <span className="flex-1 text-left">{t("settings.dataExport.clear")}</span>
         </button>
       </div>
+
+      {incoming && <ImportDialog backup={incoming} onClose={() => setIncoming(null)} />}
 
       <ConfirmDialog
         open={confirmClear}

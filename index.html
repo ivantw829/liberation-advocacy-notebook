@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/icon-source.svg" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#15131A" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -62,26 +62,16 @@
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
       }
     </script>
-    <script>
-      // GitHub Pages Project Pages（base="/LUVSIC/"）：pathname 缺尾斜槓時補上，避免靜態資源相對路徑錯亂
-      (function () {
-        try {
-          var p = window.location.pathname;
-          if (p.slice(-1) !== '/') {
-            var segs = p.split('/').filter(Boolean);
-            if (segs.length === 1 && /^LUVSIC$/i.test(segs[0])) {
-              var fixed = '/' + segs[0] + '/' + window.location.search + window.location.hash;
-              window.location.replace(window.location.origin + fixed);
-            }
-          }
-        } catch (e) {
-          // 任何錯誤都靜默：絕不阻塞後續 React 加載
-        }
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width: 32rem; margin: 0 auto; padding: 4rem 1.5rem; line-height: 1.8">
+        <h1 style="font-size: 1.5rem">解放倡議手帳</h1>
+        <p>這是在你的裝置上執行的網頁 App，需要開啟 JavaScript 才能使用。紀錄只存在你的裝置，不會上傳。</p>
+        <p><a href="./intro/" style="color: #f2c9a8">先看介紹與使用說明</a></p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

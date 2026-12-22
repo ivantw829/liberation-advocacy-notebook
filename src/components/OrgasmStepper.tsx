@@ -1,5 +1,5 @@
 import { Minus, Plus } from "lucide-react";
-import { MAX_ORGASMS } from "@/store/useRecordStore";
+import { MAX_ORGASMS } from "@/lib/normalize";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 

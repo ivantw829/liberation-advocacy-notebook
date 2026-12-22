@@ -110,6 +110,26 @@ export function formatTime(d: Date | number): string {
   return t('date.formatTime', h, m);
 }
 
+/** 檔名用的本地日期：2026-08-10（不可用 toISOString，臺灣早上 8 點前會變成前一天） */
+export function localDateStamp(d: Date = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/**
+ * 日曆翻頁：平移 n 個月，落在不存在的日期時停在該月最後一天。
+ * 直接 setMonth 會溢位：1/31 的下個月會變成 3/3，整個 2 月被跳過。
+ */
+export function addMonths(ts: number, n: number): number {
+  const d = new Date(ts);
+  const day = d.getDate();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + n);
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, lastDay));
+  return d.getTime();
+}
+
 /** 用於 datetime-local input 的值：2026-08-10T14:08 */
 export function toDatetimeLocalValue(d: Date | number): string {
   const date = typeof d === "number" ? new Date(d) : new Date(d);

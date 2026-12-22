@@ -39,7 +39,8 @@ export default function TimerStopSheet() {
     if (savingRef.current) return;
     savingRef.current = true;
     addRecord({
-      timestamp: Date.now(),
+      // 記開始的時間：跨過午夜時才會落在正確的那一天
+      timestamp: timer.startTime ?? Date.now(),
       kind: timer.kind,
       duration: timerDuration,
       forms: timer.forms,

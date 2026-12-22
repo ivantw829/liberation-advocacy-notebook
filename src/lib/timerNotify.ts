@@ -72,29 +72,10 @@ async function onTimerStopped() {
   await cancelTimerNotification();
 }
 
-/** floating 深鏈：com.selfdefense.app://floating/open|stop（MainActivity 注入） */
-// MainActivity 會在冷啟動時重試注入多次，同一深連結短時間內只處理一次
-let lastLink = "";
-let lastLinkAt = 0;
-const DEEPLINK_DEDUPE_MS = 5000;
-
-function handleFloatingLink(url?: string) {
-  if (!url || !url.startsWith("com.selfdefense.app://floating/")) return;
-  const now = Date.now();
-  if (url === lastLink && now - lastLinkAt < DEEPLINK_DEDUPE_MS) return;
-  lastLink = url;
-  lastLinkAt = now;
-  if (!url.endsWith("/stop")) return; // open：僅拉起 App，無額外動作
-  const { timer, openTimerStop } = useUIStore.getState();
-  if (!timer.running || timer.startTime === null) return;
-  const duration = Math.max(0, Date.now() - timer.startTime) / 60000;
-  openTimerStop(duration);
-}
-
 /**
  * 初始化（main.tsx 調用一次）：
  * 1. 監聽 timer.running 變化 → 啟停懸浮窗/通知
- * 2. 監聽 floating 深鏈 + 本地通知點按 → 打開「記錄感受」頁
+ * 2. 監聽本地通知點按 → 打開「記錄感受」頁（懸浮窗的深連結由 deepLink.ts 處理）
  * 3. 回到前台 → 重新對齊懸浮窗狀態
  */
 export function setupTimerNotification() {
@@ -112,21 +93,12 @@ export function setupTimerNotification() {
     else void onTimerStopped();
   });
 
-  // --- 2a. floating 深鏈（懸浮窗方塊 / 前台服務通知點按） ---
-  const queued = (window as Window & { __ZIWEIBA_DEEPLINK__?: unknown }).__ZIWEIBA_DEEPLINK__;
-  if (typeof queued === "string") handleFloatingLink(queued);
-  window.addEventListener("ziweiba-deeplink", (e) =>
-    handleFloatingLink((e as CustomEvent).detail as string),
-  );
-
-  // --- 2b. 本地通知點按（兜底入口） ---
+  // --- 2. 本地通知點按（兜底入口） ---
   LocalNotifications.addListener("localNotificationActionPerformed", (event) => {
     if (event.notification?.id !== TIMER_NOTIF_ID) return;
-    const { timer, openTimerStop } = useUIStore.getState();
-    if (!timer.running || timer.startTime === null) return;
+    if (!useUIStore.getState().timer.running) return;
     void cancelTimerNotification();
-    const duration = Math.max(0, Date.now() - timer.startTime) / 60000;
-    openTimerStop(duration);
+    useUIStore.getState().finishTimer();
   }).catch(() => {
     /* ignore */
   });
