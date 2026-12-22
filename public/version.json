@@ -1,5 +1,5 @@
 {
-  "version": "0.6.2",
-  "apkUrl": "https://github.com/ivantw829/LUVSIC/releases/download/v0.6.2/liberate.apk",
-  "notes": "手機的返回鍵與返回手勢改為回到上一頁：會先關掉開著的彈窗，再沿原路回到上一個頁面或子分頁，不會再直接跳回手機桌面。"
+  "version": "0.7.0",
+  "apkUrl": "https://github.com/ivantw829/liberation-advocacy-notebook/releases/download/v0.7.0/liberate.apk",
+  "notes": "新增完整備份與備份提醒、自動上鎖、標準 .xlsx 匯出與主畫面捷徑。修正提醒可能重複響、同時開兩個分頁會遺失紀錄、匯入備份直接覆蓋等問題。更新後請開啟一次 App，提醒才會重新排程。"
 }
