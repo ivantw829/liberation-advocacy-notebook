@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { LockKeyhole, Eye, EyeOff, Delete } from "lucide-react";
 import { useRecordStore } from "@/store/useRecordStore";
 import { useUIStore } from "@/store/useUIStore";
-import { toast } from "@/store/useToastStore";
 import { cn, isValidPin, sha256Hex } from "@/lib/utils";
 import { t } from "@/lib/i18n";
 import { useBackHandler } from "@/lib/backNav";
@@ -21,16 +21,41 @@ export default function LockGate() {
   // 卸載時清掉尚未觸發的自動驗證
   useEffect(() => () => clearTimeout(autoSubmitTimer.current), []);
 
-  const required = useMemo(
-    () => lock.enabled && !!lock.passwordHash && !verified,
-    [lock.enabled, lock.passwordHash, verified],
-  );
+  const required = lock.enabled && !!lock.passwordHash && !verified;
+  const gateRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [wrong, setWrong] = useState(false);
 
   // 鎖定畫面時返回不切換後方頁面，直接交給系統（App 退到背景）
-  useBackHandler(required, () => false, 150);
+  useBackHandler(required, () => false, 200);
 
   useEffect(() => {
-    if (!required) setPin("");
+    if (required) return;
+    setPin("");
+    setShow(false);
+    setWrong(false);
+  }, [required]);
+
+  // 後方的頁面與所有彈窗都設為 inert：不能點、不能用鍵盤聚焦，也不會被螢幕閱讀器讀出
+  useEffect(() => {
+    if (!required) return;
+    const blocked = new Set<Element>();
+    const block = () => {
+      for (const el of document.body.children) {
+        if (el === gateRef.current || el.hasAttribute("inert")) continue;
+        el.setAttribute("inert", "");
+        blocked.add(el);
+      }
+      if (!gateRef.current?.contains(document.activeElement)) inputRef.current?.focus({ preventScroll: true });
+    };
+    block();
+    // 鎖定期間才開啟的彈窗（例如由主畫面捷徑進來）也要擋住
+    const observer = new MutationObserver(block);
+    observer.observe(document.body, { childList: true });
+    return () => {
+      observer.disconnect();
+      for (const el of blocked) el.removeAttribute("inert");
+    };
   }, [required]);
 
   /** 驗證 PIN；value 明確傳入，避免計時器呼叫時讀到舊閉包的 pin */
@@ -43,7 +68,8 @@ export default function LockGate() {
         setVerified(true);
         setPin("");
       } else {
-        toast(t("settings.passwordLock.passwordWrong"), "warn");
+        setWrong(true);
+        setPin("");
         setShake(true);
         setTimeout(() => setShake(false), 420);
       }
@@ -64,6 +90,7 @@ export default function LockGate() {
 
   const press = (k: string) => {
     clearTimeout(autoSubmitTimer.current);
+    setWrong(false);
     if (k === "back") {
       setPin((p) => p.slice(0, -1));
       return;
@@ -84,8 +111,15 @@ export default function LockGate() {
   // 顯示的圓點數：至少 4 個，隨輸入增加到最多 8 個
   const slots = new Array(Math.min(8, Math.max(4, pin.length + (pin.length >= 4 && pin.length < 8 ? 1 : 0)))).fill(0);
 
-  return (
-    <div className="fixed inset-0 z-[150] flex flex-col items-center justify-center bg-ink-950">
+  // 掛到 body 且疊層最高：蓋住所有彈窗
+  return createPortal(
+    <div
+      ref={gateRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lock-gate-title"
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-y-auto bg-ink-950"
+    >
       {/* 背景光暈 */}
       <div
         className="pointer-events-none absolute h-[28rem] w-[28rem] rounded-full opacity-25 blur-3xl"
@@ -103,8 +137,10 @@ export default function LockGate() {
         </div>
 
         <div className="text-center">
-          <h2 className="font-display text-3xl text-cream">{t("lockGate.enterPassword")}</h2>
-          <p className="mt-2 text-sm text-muted">{t("lockGate.lockedHint")}</p>
+          <h2 id="lock-gate-title" className="font-display text-3xl text-cream">{t("lockGate.enterPassword")}</h2>
+          <p role="status" className={cn("mt-2 text-sm", wrong ? "text-red-300" : "text-muted")}>
+            {wrong ? t("settings.passwordLock.passwordWrong") : t("lockGate.lockedHint")}
+          </p>
         </div>
 
         {/* 輸入圓點 + 實際輸入 */}
@@ -127,7 +163,7 @@ export default function LockGate() {
           </div>
 
           <input
-            autoFocus
+            ref={inputRef}
             type={show ? "tel" : "password"}
             inputMode="numeric"
             autoComplete="off"
@@ -135,6 +171,7 @@ export default function LockGate() {
             onChange={(e) => {
               const v = e.target.value.replace(/\D/g, "").slice(0, 8);
               setPin(v);
+              setWrong(false);
               if (v.length >= 4 && v.length < 8) void trySilent(v);
             }}
             onKeyDown={(e) => {
@@ -187,6 +224,7 @@ export default function LockGate() {
           {busy ? t("lockGate.verifying") : t("lockGate.unlock")}
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

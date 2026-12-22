@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
 import { useBackHandler } from "@/lib/backNav";
+import { useDialogKeyboard } from "@/hooks/useDialogKeyboard";
 
 interface SheetProps {
   open: boolean;
@@ -65,15 +66,8 @@ export default function Sheet({
     if (dismissible) onCloseRef.current();
   }, zIndex);
 
-  // Esc 關閉
-  useEffect(() => {
-    if (!open || !dismissible) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onCloseRef.current();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, dismissible]);
+  // Esc 關閉、Tab 留在面板內
+  useDialogKeyboard(open, panelRef);
 
   // 鎖定背景捲動，並把焦點移入面板（螢幕閱讀器與鍵盤使用者）
   useEffect(() => {

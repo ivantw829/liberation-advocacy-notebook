@@ -7,8 +7,8 @@ import {
   syncOverlayTimer,
 } from "@/lib/floatingOverlay";
 import { useRecordStore } from "@/store/useRecordStore";
-import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import Switch from "@/components/Switch";
 
 /** 全局懸浮窗卡片（外觀面板與後台保活面板共用，僅原生顯示） */
 export default function OverlayTimerCard() {
@@ -46,25 +46,15 @@ export default function OverlayTimerCard() {
               </div>
             </div>
           </div>
-          <button
-            onClick={() => {
-              const next = !showOverlayTimer;
-              setShowOverlayTimer(next);
+          <Switch
+            checked={showOverlayTimer}
+            onChange={() => {
+              setShowOverlayTimer(!showOverlayTimer);
               void syncOverlayTimer();
             }}
-            role="switch"
-            aria-checked={showOverlayTimer}
+            label={t("floatingTimer.overlayTitle")}
             disabled={overlayPerm !== "granted"}
-            className={cn(
-              "relative h-7 w-12 shrink-0 appearance-none rounded-full border-0 p-0 transition-colors disabled:opacity-40",
-              showOverlayTimer ? "bg-amber" : "bg-ink-700",
-            )}
-          >
-            <span className={cn(
-              "absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform",
-              showOverlayTimer ? "translate-x-5" : "translate-x-0",
-            )} />
-          </button>
+          />
         </div>
         <div className="mt-3 flex items-center gap-2 border-t border-line pt-3">
           {overlayPerm === "granted" ? (

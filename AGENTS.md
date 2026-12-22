@@ -10,12 +10,12 @@
 
 ### 關鍵目錄導覽
 
-- `src/pages/`：三大主視圖（`Overview`、`Record`、`Profile`）與子頁面（`Calendar`、`History`、`Insights`）。由 `useUIStore.view` 切換，無複雜 URL 路由依賴（相容 GitHub Pages `/LUVSIC/` 與 Capacitor 本地協定）。
+- `src/pages/`：三大主視圖（`Overview`、`Record`、`Profile`）與子頁面（`Calendar`、`History`、`Insights`）。由 `useUIStore.view` 切換，無複雜 URL 路由依賴（以相對路徑載入，相容 GitHub Pages 與 Capacitor 本地協定）。
 - `src/store/`：Zustand 狀態管理。核心紀錄與設定位於 `useRecordStore.ts`（`localStorage` key: `zwba_store`）。
-- `src/lib/`：統計工具與原生橋接封裝（`floatingOverlay.ts`、`keepAlive.ts`、`saveFile.ts`、`timerNotify.ts`）。
+- `src/lib/`：統計工具、資料處理（`normalize.ts` 驗證與遷移、`backupFormat.ts` 備份格式、`xlsx.ts`）、`appLock.ts` 自動上鎖、`deepLink.ts` 捷徑與深鏈，以及原生橋接封裝（`floatingOverlay.ts`、`keepAlive.ts`、`saveFile.ts`、`timerNotify.ts`）。單元測試在 `src/lib/__tests__/`。
 - `src/locales/zh-TW.json`：介面文案字典（**僅繁體中文，無語言切換**），由 `src/lib/i18n.ts` 的 `t()` 讀取。
-- `android/app/src/main/java/com/selfdefense/app/`：Android 原生層，包含 `MainActivity`（深鏈注入）及 3 個自訂 Capacitor Java Plugins（`FileSavePlugin`、`BackgroundKeepAlivePlugin`、`FloatingTimerPlugin` + `FloatingTimerService`）。
-- `scripts/`：`sync-version.mjs`（全專案 6 處版本同步）與 `build-apk.sh`（macOS / Linux 一鍵打包 APK）。
+- `android/app/src/main/java/com/selfdefense/app/`：Android 原生層，包含 `MainActivity`（深鏈注入）、`AppShortcuts`（主畫面動態捷徑）及 4 個自訂 Capacitor Java Plugins（`FileSavePlugin`、`BackgroundKeepAlivePlugin`、`FloatingTimerPlugin` + `FloatingTimerService`、`ScreenSecurityPlugin`）。
+- `scripts/`：`sync-version.mjs`（全專案 6 處版本同步）、`build-apk.sh`（macOS / Linux 一鍵打包 APK）、`prune-native-assets.mjs`（`cap sync` 後移除 APK 用不到的網站檔案）與 `generate-*.mjs`（圖示、分享圖、介紹頁截圖）。
 
 ---
 
@@ -25,11 +25,12 @@
 
 - **型別與字典檢查**：`npm run check`（`tsc -b --noEmit` + `npm run i18n:check` 檢查程式碼引用的字典 key 是否存在）
 - **程式碼檢查**：`npm run lint`（`eslint .`）
-- **前端建置**：`npm run build`（產出至 `dist/`）
+- **單元測試**：`npm test`（Vitest，涵蓋統計、日期、資料遷移、備份、提醒排程、xlsx）
+- **前端建置**：`npm run build`（產出至 `dist/`，並注入 CSP，只允許連到自己與 `version.json` 來源）
 - **版本號同步**：`npm run version:sync -- <semver> "<notes>"`
-- **Android 打包**：`npm run apk:build`（執行前端建置 + `cap sync` + Gradle `assembleDebug` 產出 `./liberate.apk`）
+- **Android 打包**：`npm run apk:build`（前端建置 + `cap sync` + Gradle `assembleRelease`，產出 `./liberate.apk`）；要用 `chrome://inspect` 除錯時改跑 `npm run apk:build -- debug`。發布一律用 release 版，debug 版可從已授權的電腦讀出紀錄
 
-每次完成功能或修復後，至少須通過 `npm run check && npm run lint && npm run build`。
+每次完成功能或修復後，至少須通過 `npm run check && npm run lint && npm test && npm run build`。
 
 ---
 
@@ -50,14 +51,17 @@
    - `isTimerEntry: boolean`：`true` 代表由計時器真實計時產生，`false` 代表手動表單補錄。
 
 4. **Zustand 本地儲存向下相容**
-   - 修改 `useRecordStore.ts` 的持久化欄位結構時，必須遞增 `persist` 設定中的 `version`（目前為 `8`），並於 `migrate(persisted)` 補齊舊版資料預設值，確保既有使用者升級後不會遺失本地紀錄。
+   - 修改 `useRecordStore.ts` 的持久化欄位結構時，必須遞增 `persist` 設定中的 `version`（目前為 `10`），並於 `src/lib/normalize.ts` 補齊舊版資料預設值與測試，確保既有使用者升級後不會遺失本地紀錄。
+   - 備份檔不得包含密碼鎖（`settings.lock`），匯入時也必須保留裝置目前的設定。
 
 5. **Web PWA 與 Android 原生雙端相容**
    - 呼叫 Capacitor 或自訂原生 Plugin 前，必須先以 `Capacitor.isNativePlatform()` 判斷並提供 Web 降級方案。
    - **切勿隨意更改** `applicationId` (`com.selfdefense.app`)、`AndroidManifest.xml` 中的三個 `activity-alias`（`.MushroomAlias`、`.AbaloneAlias`、`.DefaultAlias`）或固定簽章 `debug.keystore`，否則會導致已安裝用戶桌面圖示消失或無法覆蓋安裝升級。圖示切換功能已移除，三個 alias 僅為相容舊裝置而保留，名稱與預設 `enabled` 狀態不得更動，且皆指向同一組 `@mipmap/ic_launcher`。
    - 應用程式圖示（Web PWA、favicon、Android launcher 與 splash）一律由 `npm run icons:generate`（`scripts/generate-icons.mjs`）產生，修改圖示請改該腳本內的 `GLYPH` 後重新執行，勿手動替換個別 PNG。
    - 分享預覽圖 `public/og-image.jpg`（1200×630）由 `npm run og:generate`（`scripts/generate-og-image.mjs`，需本機 Google Chrome）依 `scripts/og/og.html` 產生；`index.html` 與 `public/intro/index.html` 的 `og:image` / `twitter:image` 必須是 `https://liberate.asdtw.org/` 開頭的絕對網址，社群平台不接受相對路徑。新增公開頁面時也要一併補上 meta 並加入 `public/sitemap.xml`。
-   - Web 部署於 GitHub Pages，正式網址為自訂網域 `https://liberate.asdtw.org/`（`public/CNAME`），並相容舊子路徑 `/LUVSIC/`（`vite.config.ts` 設定 `base: './'`，`index.html` 與 `public/404.html` 負責子路徑尾斜線校正與 SPA fallback）。
+   - Web 部署於 GitHub Pages，正式網址為自訂網域 `https://liberate.asdtw.org/`（`public/CNAME`），`vite.config.ts` 維持 `base: './'`。舊的 `github.io/LUVSIC/` 子路徑在 repo 改名後已失效，不再處理。
+   - `@capacitor/local-notifications` 固定在 `~8.2`：8.3 起需要 JDK 21，與本專案的 JDK 17 建置環境不相容。提醒排程必須用 `schedule.on`，不可用 `at` 搭配 `repeats`，否則外掛會把「現在到首次觸發」當成重複間隔。
+   - 介紹頁 `public/intro/index.html` 不使用 JavaScript，截圖由 `npm run screenshots:generate` 以示範資料產生，介面有明顯改動時要重跑。
 
 6. **禁止手動散改版本號**
    - 發版時一律使用 `npm run version:sync -- <version> "<notes>"` 同步全部 6 個版本設定檔，並將更新內容寫入 `CHANGELOG.md` 的「新維護世代」區塊（詳見 `.agents/skills/release-version/SKILL.md`）。

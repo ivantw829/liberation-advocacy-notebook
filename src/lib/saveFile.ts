@@ -2,11 +2,12 @@ import { Capacitor, registerPlugin, Plugin } from "@capacitor/core";
 
 interface SaveFileOptions {
   filename: string;
-  content: string;
+  /** 文字（以 UTF-8 寫入）或二進位內容 */
+  content: string | Uint8Array<ArrayBuffer>;
   mimeType: string;
 }
 
-/* ==================== 原生 FileSavePlugin 接口 ==================== */
+/* ==================== 原生 FileSavePlugin 介面 ==================== */
 interface FileSavePluginInstance extends Plugin {
   saveToDownloads(options: {
     filename: string;
@@ -24,50 +25,35 @@ const FileSavePlugin = registerPlugin<FileSavePluginInstance>("FileSavePlugin", 
   },
 });
 
-/**
- * 把字符串（JSON / 帶 BOM 的 HTML-Excel）轉成 UTF-8 bytes → Base64。
- * 兼容性：`unescape(encodeURIComponent(...))` 方案比 TextEncoder 更老，但在
- * 所有 Android WebView 版本都可用，且正確處理中文、BOM、Emoji 等。
- */
-function stringToUtf8Base64(str: string): string {
-  const percentEncoded = encodeURIComponent(str);
-  // 將 %xx 序列轉為單字節字符（Latin-1 範圍）
-  const binaryString = unescape(percentEncoded);
-  return btoa(binaryString);
+/** 位元組 → Base64；分段轉換，避免大檔案一次展開參數造成堆疊溢位 */
+function bytesToBase64(bytes: Uint8Array): string {
+  const CHUNK = 0x8000;
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += CHUNK) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(binary);
 }
 
 /**
- * 保存文件：
- *  - 安卓 Capacitor 原生環境 → 通過 FileSavePlugin 寫入系統公共 "下載" 目錄，
- *    用戶在文件管理器/下載 App 裡直接可見。
- *  - 純 Web / 瀏覽器預覽 → 保持原有的 Blob + <a download> 方案。
+ * 儲存檔案：
+ *  - Android 原生 → FileSavePlugin 寫入系統公用的「下載」資料夾。失敗時直接拋出錯誤，
+ *    由呼叫端提示：WebView 不支援 <a download>，退回網頁做法只會讓使用者誤以為已存檔。
+ *  - 瀏覽器 → Blob + <a download>。
  */
-export async function saveFile(opts: SaveFileOptions): Promise<void> {
-  const { filename, content, mimeType } = opts;
-
+export async function saveFile({ filename, content, mimeType }: SaveFileOptions): Promise<void> {
   if (Capacitor.isNativePlatform()) {
-    try {
-      const contentBase64 = stringToUtf8Base64(content);
-      await FileSavePlugin.saveToDownloads({
-        filename,
-        contentBase64,
-        mimeType,
-      });
-      return;
-    } catch (err) {
-      // 原生保存失敗時兜底走 Web 方案（防止用戶丟失數據）
-      console.warn("[FileSave] Native save failed, fallback to <a download>:", err);
-    }
+    const bytes = typeof content === "string" ? new TextEncoder().encode(content) : content;
+    await FileSavePlugin.saveToDownloads({ filename, contentBase64: bytesToBase64(bytes), mimeType });
+    return;
   }
 
-  // Web / 兜底方案（原有實現）
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
+  const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
   const a = document.createElement("a");
   a.href = url;
   a.download = filename;
   document.body.appendChild(a);
   a.click();
-  document.body.removeChild(a);
+  a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }

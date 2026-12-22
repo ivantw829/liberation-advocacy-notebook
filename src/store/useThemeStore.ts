@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { safeStorage } from "@/lib/safeStorage";
 
 export interface ThemePreset {
   id: string;
@@ -90,6 +91,6 @@ export const useThemeStore = create<ThemeState>()(
       setTheme: (id) => set({ themeId: id }),
       setCustomColor: (hex) => set({ customColor: hex, themeId: "custom" }),
     }),
-    { name: "zwba_theme", storage: createJSONStorage(() => localStorage) },
+    { name: "zwba_theme", storage: createJSONStorage(() => safeStorage) },
   ),
 );

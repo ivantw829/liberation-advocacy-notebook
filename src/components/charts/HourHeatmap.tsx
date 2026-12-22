@@ -8,10 +8,12 @@ const HOUR_LABELS = [0, 6, 12, 18];
 
 export default function HourHeatmap({ buckets }: HourHeatmapProps) {
   const max = Math.max(1, ...buckets);
+  const total = buckets.reduce((sum, c) => sum + c, 0);
+  const summary = total === 0 ? t("insights.noMaterials") : t("insights.hourSummary", total, buckets.indexOf(max));
 
   return (
     <div>
-      <div className="flex gap-1">
+      <div className="flex gap-1" role="img" aria-label={summary}>
         {buckets.map((c, h) => {
           const intensity = c / max;
           const bg =

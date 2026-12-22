@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { t } from "@/lib/i18n";
+import { markSplashShown, SPLASH_DURATION_MS, type SplashMode } from "@/lib/splash";
+import { cn } from "@/lib/utils";
 
 interface SplashProps {
+  mode: SplashMode;
   onDone: () => void;
 }
 
@@ -21,16 +24,20 @@ function drawStyle(delay: number, duration: number): React.CSSProperties {
   };
 }
 
-export default function Splash({ onDone }: SplashProps) {
+export default function Splash({ mode, onDone }: SplashProps) {
+  const full = mode === "full";
+
   useEffect(() => {
-    const timer = setTimeout(onDone, 2700);
+    markSplashShown();
+    const timer = setTimeout(onDone, SPLASH_DURATION_MS[mode]);
     return () => clearTimeout(timer);
-  }, [onDone]);
+  }, [mode, onDone]);
 
   return (
     <div
       onClick={onDone}
       className="fixed inset-0 z-[100] flex animate-splashFade cursor-pointer flex-col items-center justify-center bg-ink-950"
+      style={{ animationDuration: `${SPLASH_DURATION_MS[mode]}ms` }}
     >
       {/* 光暈背景 */}
       <div
@@ -50,15 +57,15 @@ export default function Splash({ onDone }: SplashProps) {
             {/* 手帳外框（右上角留開口） */}
             <path
               pathLength={1}
-              className="animate-drawLine"
-              style={drawStyle(0.05, 0.85)}
+              className={full ? "animate-drawLine" : undefined}
+              style={full ? drawStyle(0.05, 0.85) : undefined}
               d="M262 110 H182 A30 30 0 0 0 152 140 V372 A30 30 0 0 0 182 402 H320 A30 30 0 0 0 350 372 V272"
             />
             {/* 節律線：從頁面上一路向上，穿出開口 */}
             <path
               pathLength={1}
-              className="animate-drawLine"
-              style={drawStyle(0.75, 0.7)}
+              className={full ? "animate-drawLine" : undefined}
+              style={full ? drawStyle(0.75, 0.7) : undefined}
               d="M190 314 C208 314 214 276 234 276 C256 276 260 324 284 324 C318 324 322 236 366 184"
             />
           </g>
@@ -67,12 +74,12 @@ export default function Splash({ onDone }: SplashProps) {
           <path
             d="M194 104 H226 V178 L210 164 L194 178 Z"
             fill="rgb(var(--accent))"
-            className="animate-ribbonDrop"
+            className={full ? "animate-ribbonDrop" : undefined}
             style={{ animationDelay: "0.55s", transformBox: "fill-box", transformOrigin: "top" }}
           />
 
           {/* 光點擴散的漣漪 */}
-          {[1.45, 1.7].map((delay) => (
+          {full && [1.45, 1.7].map((delay) => (
             <circle
               key={delay}
               cx={392}
@@ -92,7 +99,7 @@ export default function Splash({ onDone }: SplashProps) {
             cy={150}
             r={15}
             fill={STROKE}
-            className="animate-dotPop"
+            className={full ? "animate-dotPop" : undefined}
             style={{ animationDelay: "1.4s", transformBox: "fill-box", transformOrigin: "center" }}
           />
         </g>
@@ -100,31 +107,35 @@ export default function Splash({ onDone }: SplashProps) {
 
       {/* 文案 */}
       <h1
-        className="animate-riseIn mt-8 text-4xl font-medium tracking-[0.18em] text-amber-glow"
+        className={cn("mt-8 text-4xl font-medium tracking-[0.18em] text-amber-glow", full && "animate-riseIn")}
         style={{ animationDelay: "1.0s" }}
       >
         {t('splash.appName')}
       </h1>
-      <p
-        className="animate-fadeIn mt-3 text-sm text-muted"
-        style={{ animationDelay: "1.25s" }}
-      >
-        {t('splash.subtitle')}
-      </p>
-      <p
-        className="animate-fadeIn mt-4 max-w-xs text-center text-xs leading-relaxed text-muted/90"
-        style={{ animationDelay: "1.45s" }}
-      >
-        {t('splash.message')}
-      </p>
+      {full && (
+        <>
+          <p
+            className="animate-fadeIn mt-3 text-sm text-muted"
+            style={{ animationDelay: "1.25s" }}
+          >
+            {t('splash.subtitle')}
+          </p>
+          <p
+            className="animate-fadeIn mt-4 max-w-xs text-center text-xs leading-relaxed text-muted"
+            style={{ animationDelay: "1.45s" }}
+          >
+            {t('splash.message')}
+          </p>
 
-      {/* 跳過提示 */}
-      <p
-        className="animate-fadeIn absolute bottom-8 text-[11px] text-muted/60"
-        style={{ animationDelay: "1.6s" }}
-      >
-        {t('splash.tapToSkip')}
-      </p>
+          {/* 跳過提示 */}
+          <p
+            className="animate-fadeIn absolute bottom-8 text-[11px] text-muted"
+            style={{ animationDelay: "1.6s" }}
+          >
+            {t('splash.tapToSkip')}
+          </p>
+        </>
+      )}
     </div>
   );
 }

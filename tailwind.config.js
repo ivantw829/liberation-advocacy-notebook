@@ -26,7 +26,8 @@ export default {
         mist: "#C9A9A6",
         moss: "#4A5D5A",
         cream: "#EDE7E0",
-        muted: "#8A8392",
+        // 在最亮的卡片底色上仍有 4.5:1 以上的對比
+        muted: "#9C95A5",
         line: "#2A2630",
       },
       fontFamily: {

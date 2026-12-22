@@ -1,28 +1,30 @@
 {
   "name": "luvsic",
   "private": true,
-  "version": "0.6.2",
+  "version": "0.7.0",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview",
     "check": "tsc -b --noEmit && npm run i18n:check",
     "i18n:check": "node scripts/check-i18n.mjs",
     "version:sync": "node scripts/sync-version.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
     "og:generate": "node scripts/generate-og-image.mjs",
+    "screenshots:generate": "node scripts/generate-screenshots.mjs",
+    "capacitor:copy:after": "node scripts/prune-native-assets.mjs",
     "cap:sync": "npx cap sync android",
     "apk:build": "bash scripts/build-apk.sh"
   },
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/app": "^8.1.2",
-    "@capacitor/cli": "^8.6.3",
     "@capacitor/core": "^8.6.3",
-    "@capacitor/local-notifications": "^8.2.1",
+    "@capacitor/local-notifications": "~8.2.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.511.0",
     "react": "^18.3.1",
@@ -31,6 +33,7 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
     "@eslint/js": "^9.25.0",
     "@types/node": "^22.15.30",
     "@types/react": "^18.3.12",
@@ -49,13 +52,15 @@
     "typescript-eslint": "^8.30.1",
     "vite": "^6.3.5",
     "vite-plugin-pwa": "^1.3.0",
-    "vite-tsconfig-paths": "^5.1.4"
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "sharp@0.33.5": true
   },
   "overrides": {
     "tar": "^8.1.7",
-    "glob": "^15.0.3"
+    "glob": "^15.0.3",
+    "plist": "^5.0.1"
   }
 }

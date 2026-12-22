@@ -4,6 +4,7 @@ import { AlertTriangle } from "lucide-react";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useBackHandler } from "@/lib/backNav";
+import { useDialogKeyboard } from "@/hooks/useDialogKeyboard";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -31,22 +32,17 @@ export default function ConfirmDialog({
   /** 按下與放開都在背板上才關閉，避免放開後的 click 穿透到後方按鈕 */
   const pressedBackdrop = useRef(false);
 
+  const panelRef = useRef<HTMLDivElement>(null);
+
   useBackHandler(open, onCancel, 120);
+  useDialogKeyboard(open, panelRef);
 
   useEffect(() => {
     if (!open) return;
     pressedBackdrop.current = false;
     // 危險操作預設聚焦在「取消」，避免按 Enter 誤刪
     cancelRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onCancel();
-      }
-    };
-    window.addEventListener("keydown", onKey, true);
-    return () => window.removeEventListener("keydown", onKey, true);
-  }, [open, onCancel]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -65,6 +61,7 @@ export default function ConfirmDialog({
         aria-hidden
       />
       <div
+        ref={panelRef}
         role="alertdialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -90,7 +87,7 @@ export default function ConfirmDialog({
           >
             {confirmText ?? t("confirmDialog.confirm")}
           </button>
-                </div>
+        </div>
       </div>
     </div>,
     document.body,

@@ -1,14 +1,13 @@
 <!doctype html>
-<html lang="zh-TW" class="dark">
+<html lang="zh-TW">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 這一頁沒有任何程式碼，也不連到其他網站載入資源 -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="theme-color" content="#15131A" />
-    <title>解放倡議手帳｜私密、離線優先的個人節律日記・功能介紹與下載</title>
-    <meta
-      name="description"
-      content="解放倡議手帳是一本私密的個人節律日記：即時計時或事後補錄、日曆熱力圖與趨勢統計、PIN 密碼鎖。免註冊帳號、不上傳雲端，紀錄只存在你的裝置上。可直接在瀏覽器使用並加到主畫面離線開啟，也提供 Android App 免費下載。"
-    />
+    <title>解放倡議手帳｜自慰與親熱的私密紀錄手帳</title>
+    <meta name="description" content="解放倡議手帳是記錄自慰與親熱的私密手帳，可以計時或事後補錄，再從日曆與統計看見自己的節律。不用註冊帳號，紀錄只存在你的裝置上，打開網頁就能用，也有 Android App。" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="author" content="ivantw829" />
     <link rel="canonical" href="https://liberate.asdtw.org/intro/" />
@@ -19,10 +18,7 @@
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:url" content="https://liberate.asdtw.org/intro/" />
     <meta property="og:title" content="解放倡議手帳｜與自己相處的片刻，值得被溫柔記錄" />
-    <meta
-      property="og:description"
-      content="私密、離線優先的個人節律日記。計時或補錄、日曆與趨勢統計、PIN 密碼鎖，免註冊帳號、不上傳雲端，資料只存在你的裝置上。網頁版免安裝即可使用，也有 Android App。"
-    />
+    <meta property="og:description" content="解放倡議手帳是記錄自慰與親熱的私密手帳，可以計時或事後補錄，再從日曆與統計看見自己的節律。不用註冊帳號，紀錄只存在你的裝置上，打開網頁就能用，也有 Android App。" />
     <meta property="og:image" content="https://liberate.asdtw.org/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -32,10 +28,7 @@
     <!-- X（Twitter） -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="解放倡議手帳｜與自己相處的片刻，值得被溫柔記錄" />
-    <meta
-      name="twitter:description"
-      content="私密、離線優先的個人節律日記。免註冊帳號、不上傳雲端，資料只存在你的裝置上。網頁版免安裝即可使用，也有 Android App。"
-    />
+    <meta name="twitter:description" content="解放倡議手帳是記錄自慰與親熱的私密手帳，可以計時或事後補錄，再從日曆與統計看見自己的節律。不用註冊帳號，紀錄只存在你的裝置上，打開網頁就能用，也有 Android App。" />
     <meta name="twitter:image" content="https://liberate.asdtw.org/og-image.jpg" />
     <meta name="twitter:image:alt" content="解放倡議手帳：與自己相處的片刻，值得被溫柔記錄。私密、離線優先的節律日記。" />
 
@@ -58,11 +51,15 @@
             "@type": "WebPage",
             "@id": "https://liberate.asdtw.org/intro/#webpage",
             "url": "https://liberate.asdtw.org/intro/",
-            "name": "解放倡議手帳｜私密、離線優先的個人節律日記・功能介紹與下載",
-            "description": "解放倡議手帳的功能介紹、隱私設計與下載方式。",
+            "name": "解放倡議手帳｜自慰與親熱的私密紀錄手帳",
+            "description": "解放倡議手帳的功能、隱私說明、安裝步驟與常見問題。",
             "inLanguage": "zh-TW",
-            "isPartOf": { "@id": "https://liberate.asdtw.org/#website" },
-            "about": { "@id": "https://liberate.asdtw.org/#app" },
+            "isPartOf": {
+              "@id": "https://liberate.asdtw.org/#website"
+            },
+            "about": {
+              "@id": "https://liberate.asdtw.org/#app"
+            },
             "primaryImageOfPage": "https://liberate.asdtw.org/og-image.jpg"
           },
           {
@@ -70,1334 +67,383 @@
             "@id": "https://liberate.asdtw.org/#app",
             "name": "解放倡議手帳",
             "alternateName": "LUVSIC",
-            "description": "私密、離線優先的個人節律日記。免註冊帳號、不上傳雲端，紀錄只存在使用者的裝置上。",
+            "description": "記錄自慰與親熱的私密手帳。免註冊帳號、不上傳雲端，紀錄只存在使用者的裝置上。",
             "url": "https://liberate.asdtw.org/",
             "applicationCategory": "LifestyleApplication",
             "operatingSystem": "Web, Android",
             "inLanguage": "zh-TW",
             "image": "https://liberate.asdtw.org/og-image.jpg",
-            "downloadUrl": "https://github.com/ivantw829/LUVSIC/releases/latest",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+            "screenshot": [
+              "https://liberate.asdtw.org/intro/overview.webp",
+              "https://liberate.asdtw.org/intro/timer.webp",
+              "https://liberate.asdtw.org/intro/detail.webp",
+              "https://liberate.asdtw.org/intro/calendar.webp",
+              "https://liberate.asdtw.org/intro/insights.webp"
+            ],
+            "downloadUrl": "https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest/download/liberate.apk",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TWD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://liberate.asdtw.org/intro/#faq",
+            "inLanguage": "zh-TW",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "紀錄會不會被別人看到？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "App 沒有帳號，也沒有上傳紀錄的功能，開發者看不到你的內容。拿得到你裝置的人仍有可能打開 App，建議開啟密碼鎖，並替手機本身設定螢幕鎖定。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "換手機時，紀錄怎麼搬過去？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "在舊裝置打開「我的 → 資料備份 → 匯出 JSON 備份」，把檔案傳到新裝置，再從同一個畫面匯入。匯入時可以選擇和現有紀錄合併，或是整個取代。備份檔沒有加密，傳完請記得刪除。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "忘記密碼怎麼辦？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "密碼無法找回，也沒有重設的方法。只能清除 App 或網站的資料重新開始，再匯入之前的備份，因此開啟密碼鎖之前，請先匯出一份備份。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "網頁版和 Android App 的紀錄會同步嗎？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "不會。兩邊各自存放資料，不同的瀏覽器之間也是分開的，請固定用其中一種，需要時再用備份檔搬移。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "為什麼 Android 會跳出安裝來源的警告？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "App 沒有上架 Google Play，直接從網路下載 APK 時，Android 都會要求確認。請只從這個網站或專案的 GitHub 頁面下載。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "需要付費嗎？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "完全免費，沒有廣告，也沒有付費功能。程式碼以 MIT 授權公開，任何人都可以檢查。"
+                }
+              }
+            ]
           }
         ]
       }
     </script>
 
     <style>
+      /* 顏色與 App 的「燭火」主題一致（tailwind.config.js、src/index.css） */
       :root {
         color-scheme: dark;
-        --ink-950: #15131a;
-        --ink-900: #1a1722;
-        --ink-850: #211d2a;
-        --ink-800: #272231;
-        --ink-700: #322c3e;
+        --bg: #15131a;
+        --panel: #211d2a;
+        --line: #37303f;
         --cream: #ede7e0;
-        --muted: #8a8392;
-        --line: #2a2630;
-        --mist: #c9a9a6;
-        --moss: #4a5d5a;
-
-        /* 預設主題：「燭火」 */
-        --accent: 232 168 124;
-        --accent-dim: 201 138 94;
-        --accent-deep: 168 106 67;
-        --accent-glow: 242 201 168;
+        --text: #cfc7d3;
+        --muted: #a39cac;
+        --accent: #e8a87c;
+        --glow: #f2c9a8;
+        --display: "Cormorant Garamond", Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", serif;
       }
-
-      [data-theme="mist"] {
-        --accent: 201 169 166;
-        --accent-dim: 173 136 132;
-        --accent-deep: 138 101 97;
-        --accent-glow: 229 204 201;
-      }
-
-      [data-theme="moss"] {
-        --accent: 122 178 168;
-        --accent-dim: 93 145 136;
-        --accent-deep: 68 112 104;
-        --accent-glow: 176 219 211;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
-        background-color: var(--ink-950);
-        color: var(--cream);
-        font-family: system-ui, -apple-system, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-        line-height: 1.65;
+        background: radial-gradient(ellipse 90% 40rem at 50% -6rem, rgb(232 168 124 / 0.14), transparent 70%) no-repeat var(--bg);
+        color: var(--text);
+        font: 1.0625rem/1.85 system-ui, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
         -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-        overflow-x: hidden;
-        background-image:
-          radial-gradient(ellipse 80% 50% at 50% -10%, rgb(var(--accent) / 0.14), transparent 60%),
-          radial-gradient(ellipse 60% 40% at 110% 20%, rgba(74, 93, 90, 0.18), transparent 55%),
-          radial-gradient(ellipse 70% 50% at -10% 80%, rgba(201, 169, 166, 0.08), transparent 60%);
-        background-attachment: fixed;
       }
-
-      /* 紙質感顆粒噪點 */
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.035;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      }
-
-      ::selection {
-        background: rgb(var(--accent) / 0.3);
-        color: #fff;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      code {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 0.92em;
-        padding: 1px 6px;
-        border-radius: 6px;
-        background: rgba(21, 19, 26, 0.8);
-        border: 1px solid var(--line);
-        color: rgb(var(--accent-glow));
-      }
-
-      .font-display {
-        font-family: "Cormorant Garamond", Georgia, serif;
-      }
-
-      .font-mono {
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .container {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-
-      /* Surface & Glass */
-      .surface {
-        background: rgba(33, 29, 42, 0.72);
-        border: 1px solid rgba(42, 38, 48, 0.9);
-        border-radius: 20px;
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.7);
-        transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
-      }
-
-      .surface-hover:hover {
-        border-color: rgb(var(--accent) / 0.42);
-        background: rgba(39, 34, 49, 0.85);
-        transform: translateY(-2px);
-      }
-
-      /* Navigation */
-      .nav-wrap {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: rgba(21, 19, 26, 0.78);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid rgba(42, 38, 48, 0.7);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        height: 68px;
-        gap: 16px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-
-      .brand-icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        border: 1px solid rgb(var(--accent) / 0.35);
-        box-shadow: 0 0 18px -6px rgb(var(--accent) / 0.45);
-        object-fit: cover;
-      }
-
-      .brand-name {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.15;
-      }
-
-      .brand-title {
-        font-size: 16px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-      }
-
-      .brand-sub {
-        font-size: 11px;
-        color: var(--muted);
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 24px;
-        font-size: 14px;
-        color: var(--muted);
-      }
-
-      .nav-links a:hover {
-        color: rgb(var(--accent-glow));
-      }
-
-      .nav-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .pill-group {
-        display: inline-flex;
-        align-items: center;
-        background: rgba(26, 23, 34, 0.9);
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 3px;
-        gap: 2px;
-      }
-
-      .pill-btn {
-        background: transparent;
-        border: none;
-        color: var(--muted);
-        font-size: 12px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        font-family: inherit;
-      }
-
-      .pill-btn:hover {
-        color: var(--cream);
-      }
-
-      .pill-btn.active {
-        background: rgb(var(--accent) / 0.18);
-        color: rgb(var(--accent-glow));
-        box-shadow: 0 0 12px -4px rgb(var(--accent) / 0.4);
-      }
-
-      .theme-dot {
-        width: 14px;
-        height: 14px;
-        border-radius: 999px;
-        border: 2px solid transparent;
-        cursor: pointer;
-        padding: 0;
-        transition: transform 0.2s ease, border-color 0.2s ease;
-      }
-
-      .theme-dot:hover {
-        transform: scale(1.15);
-      }
-
-      .theme-dot.active {
-        border-color: var(--cream);
-        transform: scale(1.15);
-      }
-
-      /* Buttons */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 12px 22px;
-        border-radius: 999px;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        border: 1px solid transparent;
-        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .btn-primary {
-        background: rgb(var(--accent));
-        color: #15131a;
-        box-shadow: 0 0 26px -6px rgb(var(--accent) / 0.55);
-      }
-
-      .btn-primary:hover {
-        background: rgb(var(--accent-glow));
-        transform: translateY(-1px);
-        box-shadow: 0 0 32px -4px rgb(var(--accent) / 0.7);
-      }
-
-      .btn-secondary {
-        background: rgba(33, 29, 42, 0.85);
-        color: var(--cream);
-        border-color: rgba(237, 231, 224, 0.16);
-      }
-
-      .btn-secondary:hover {
-        border-color: rgb(var(--accent) / 0.5);
-        color: rgb(var(--accent-glow));
-        transform: translateY(-1px);
-      }
-
-      .btn-ghost {
-        background: transparent;
-        color: var(--muted);
-        border-color: var(--line);
-      }
-
-      .btn-ghost:hover {
-        color: var(--cream);
-        border-color: rgba(237, 231, 224, 0.25);
-      }
-
-      /* Hero */
-      .hero {
-        padding: 72px 0 64px;
-      }
-
-      .hero-grid {
-        display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
-        align-items: center;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: rgb(var(--accent-glow));
-        background: rgb(var(--accent) / 0.1);
-        border: 1px solid rgb(var(--accent) / 0.28);
-        padding: 6px 14px;
-        border-radius: 999px;
-        margin-bottom: 22px;
-      }
-
-      .eyebrow-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        background: rgb(var(--accent));
-        box-shadow: 0 0 10px rgb(var(--accent));
-      }
-
-      .hero-title {
-        margin: 0 0 18px;
-        font-size: clamp(36px, 5vw, 56px);
-        line-height: 1.12;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        text-wrap: balance;
-      }
-
-      .hero-title-serif {
-        display: block;
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-style: italic;
-        font-weight: 500;
-        font-size: clamp(24px, 3vw, 34px);
-        color: rgb(var(--accent));
-        margin-top: 6px;
-        letter-spacing: 0.02em;
-      }
-
-      .hero-desc {
-        margin: 0 0 28px;
-        font-size: 16px;
-        color: #bdb6c4;
-        max-width: 540px;
-      }
-
-      .hero-cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 28px;
-      }
-
-      .hero-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        font-size: 13px;
-        color: var(--muted);
-      }
-
-      .hero-meta-item {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-      }
-
-      /* Phone Mockup */
-      .phone-stage {
-        position: relative;
-        display: flex;
-        justify-content: center;
-      }
-
-      .phone-glow {
-        position: absolute;
-        width: 320px;
-        height: 320px;
-        border-radius: 999px;
-        background: radial-gradient(circle, rgb(var(--accent) / 0.22), transparent 68%);
-        filter: blur(24px);
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-      }
-
-      .phone-frame {
-        position: relative;
-        width: 100%;
-        max-width: 340px;
-        background: #17141e;
-        border: 1px solid rgba(237, 231, 224, 0.12);
-        border-radius: 34px;
-        padding: 16px;
-        box-shadow:
-          0 30px 70px -20px rgba(0, 0, 0, 0.85),
-          0 0 0 1px rgba(255, 255, 255, 0.03) inset;
-      }
-
-      .phone-notch {
-        width: 84px;
-        height: 6px;
-        background: #2a2535;
-        border-radius: 999px;
-        margin: 2px auto 14px;
-      }
-
-      .mockup-tabs {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
-        background: #121017;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 4px;
-        margin-bottom: 14px;
-      }
-
-      .mockup-tab {
-        border: none;
-        background: transparent;
-        color: var(--muted);
-        font-size: 12px;
-        padding: 7px 6px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-family: inherit;
-        transition: all 0.2s ease;
-      }
-
-      .mockup-tab.active {
-        background: rgb(var(--accent) / 0.16);
-        color: rgb(var(--accent-glow));
-      }
-
-      .mockup-panel {
-        display: none;
-        min-height: 332px;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .mockup-panel.active {
-        display: flex;
-      }
-
-      .mini-card {
-        background: rgba(33, 29, 42, 0.85);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      .score-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .score-ring {
-        position: relative;
-        width: 72px;
-        height: 72px;
-        flex-shrink: 0;
-      }
-
-      .score-ring svg {
-        transform: rotate(-90deg);
-      }
-
-      .score-ring-val {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 18px;
-        font-weight: 700;
-        color: rgb(var(--accent-glow));
-      }
-
-      .bars {
-        display: flex;
-        align-items: flex-end;
-        gap: 6px;
-        height: 44px;
-        margin-top: 10px;
-      }
-
-      .bar {
-        flex: 1;
-        border-radius: 4px 4px 2px 2px;
-        background: rgb(var(--accent) / 0.28);
-        transition: background 0.2s ease;
-      }
-
-      .bar.hi {
-        background: rgb(var(--accent));
-        box-shadow: 0 0 12px -2px rgb(var(--accent) / 0.5);
-      }
-
-      .timer-capsule {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        background: linear-gradient(135deg, rgba(39, 34, 49, 0.96), rgba(26, 23, 34, 0.96));
-        border: 1px solid rgb(var(--accent) / 0.45);
-        border-radius: 999px;
-        padding: 10px 14px;
-        box-shadow: 0 8px 24px -8px rgb(var(--accent) / 0.35);
-      }
-
-      .timer-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 999px;
-        background: rgb(var(--accent));
-      }
-
-      .timer-dot.running {
-        animation: pulseGlow 1.3s ease-in-out infinite;
-      }
-
-      @keyframes pulseGlow {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.45;
-          transform: scale(0.8);
-        }
-      }
-
-      .timer-btn {
-        border: 1px solid rgb(var(--accent) / 0.35);
-        background: rgb(var(--accent) / 0.14);
-        color: rgb(var(--accent-glow));
-        font-size: 11px;
-        padding: 5px 10px;
-        border-radius: 999px;
-        cursor: pointer;
-        font-family: inherit;
-      }
-
-      .timer-btn:hover {
-        background: rgb(var(--accent) / 0.28);
-      }
-
-      .disguise-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 10px;
-      }
-
-      .disguise-item {
-        background: #14111b;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 14px 28px;
-        text-align: center;
-        transition: all 0.2s ease;
-      }
-
-      .disguise-item.active {
-        border-color: rgb(var(--accent));
-        background: rgb(var(--accent) / 0.12);
-        box-shadow: 0 0 18px -6px rgb(var(--accent) / 0.45);
-      }
-
-      .disguise-item img {
-        width: 72px;
-        height: 72px;
-        border-radius: 12px;
-        object-fit: cover;
-        display: block;
-        margin: 0 auto 6px;
-      }
-
-      .disguise-label {
-        font-size: 11px;
-        color: var(--cream);
-      }
-
-      /* Section Shared */
-      .section {
-        padding: 64px 0;
-      }
-
-      .section-head {
-        margin-bottom: 36px;
-      }
-
-      .section-eyebrow {
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: rgb(var(--accent));
-        margin-bottom: 8px;
-      }
-
-      .section-title {
-        margin: 0 0 10px;
-        font-size: clamp(26px, 3.2vw, 36px);
-        font-weight: 600;
-        line-height: 1.25;
-      }
-
-      .section-desc {
-        margin: 0;
-        color: var(--muted);
-        max-width: 640px;
-        font-size: 15px;
-      }
-
-      /* Features Grid */
-      .features-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 20px;
-      }
-
-      .feature-card {
-        padding: 26px;
-      }
-
-      .feature-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        background: rgb(var(--accent) / 0.12);
-        border: 1px solid rgb(var(--accent) / 0.28);
-        color: rgb(var(--accent-glow));
-        margin-bottom: 16px;
-      }
-
-      .feature-title {
-        margin: 0 0 8px;
-        font-size: 18px;
-        font-weight: 600;
-      }
-
-      .feature-desc {
-        margin: 0 0 14px;
-        font-size: 14px;
-        color: #b7b0be;
-      }
-
-      .tag-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .tag {
-        font-size: 12px;
-        color: var(--muted);
-        background: rgba(21, 19, 26, 0.8);
-        border: 1px solid var(--line);
-        padding: 4px 10px;
-        border-radius: 999px;
-      }
-
-      /* Privacy Banner */
-      .privacy-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-
-      .privacy-card {
-        padding: 22px;
-      }
-
-      .privacy-num {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: rgb(var(--accent));
-        margin-bottom: 8px;
-      }
-
-      /* Tech Stack */
-      .stack-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-
-      .stack-card {
-        padding: 20px;
-      }
-
-      .stack-layer {
-        font-size: 11px;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 6px;
-      }
-
-      .stack-name {
-        font-size: 16px;
-        font-weight: 600;
-        color: var(--cream);
-        margin-bottom: 4px;
-      }
-
-      .stack-note {
-        font-size: 13px;
-        color: #a9a1b1;
-      }
-
-      /* Download / CTA */
-      .cta-box {
-        padding: 42px 36px;
-        text-align: center;
-        background:
-          radial-gradient(ellipse 70% 80% at 50% 0%, rgb(var(--accent) / 0.16), transparent 70%),
-          rgba(33, 29, 42, 0.8);
-      }
-
-      .cta-title {
-        margin: 0 0 12px;
-        font-size: clamp(24px, 3vw, 34px);
-      }
-
-      .cta-desc {
-        margin: 0 auto 26px;
-        max-width: 560px;
-        color: #bdb6c4;
-        font-size: 15px;
-      }
-
-      .cta-buttons {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-      }
-
-      /* Footer */
-      footer {
-        border-top: 1px solid var(--line);
-        padding: 32px 0 44px;
-        margin-top: 32px;
-        font-size: 13px;
-        color: var(--muted);
-      }
-
-      .footer-inner {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-      }
-
-      .footer-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 18px;
-      }
-
-      .footer-links a:hover {
-        color: rgb(var(--accent-glow));
-      }
-
-      /* Reveal animation */
-      .reveal {
-        opacity: 0;
-        transform: translateY(14px);
-        transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* Responsive */
-      @media (max-width: 920px) {
-        .hero-grid {
-          grid-template-columns: 1fr;
-          gap: 36px;
-        }
-        .nav-links {
-          display: none;
-        }
-        .features-grid,
-        .privacy-grid,
-        .stack-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (max-width: 520px) {
-        .hero {
-          padding: 44px 0 36px;
-        }
-        .section {
-          padding: 44px 0;
-        }
-        .cta-box {
-          padding: 28px 20px;
-        }
-      }
+      h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+      h1, h2, h3 { color: var(--cream); text-wrap: balance; }
+      h1, h2 { font-family: var(--display); font-weight: 500; line-height: 1.3; }
+      h1 { font-size: clamp(2.1rem, 6.4vw, 3.4rem); }
+      h2 { font-size: clamp(1.7rem, 4.4vw, 2.4rem); }
+      h3 { font-size: 1.15rem; line-height: 1.5; }
+      p { text-wrap: pretty; }
+      .nb { display: inline-block; }
+      a { color: var(--glow); text-underline-offset: 0.2em; }
+      a:hover { color: var(--accent); }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.5rem; }
+      .wrap { width: min(100% - 2.5rem, 66rem); margin-inline: auto; }
+      section { padding-block: clamp(3.5rem, 9vw, 6rem); }
+      .lead { margin-top: 1rem; max-width: 40rem; }
+
+      .skip { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.5rem 1rem; border-radius: 0.5rem; background: var(--accent); color: var(--bg); }
+      .skip:focus { top: 1rem; }
+
+      /* 頁首 */
+      header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+      header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.7rem; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: var(--cream); font-weight: 600; text-decoration: none; }
+      .brand img { width: 2rem; height: 2rem; border-radius: 0.5rem; }
+      nav { display: flex; gap: 0.25rem; margin-inline: -0.6rem; }
+      nav a { padding: 0.4rem 0.6rem; color: var(--text); font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+      nav a:hover { color: var(--glow); }
+
+      /* 按鈕 */
+      .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.6rem 1.6rem; border: 1px solid var(--line); border-radius: 99rem; background: var(--panel); color: var(--cream); font-weight: 600; text-decoration: none; }
+      .btn:hover { border-color: var(--accent); color: var(--glow); }
+      .btn.primary { border-color: var(--accent); background: var(--accent); color: #1c1512; }
+      .btn.primary:hover { background: var(--glow); color: #1c1512; }
+      .note { margin-top: 1rem; color: var(--muted); font-size: 0.95rem; }
+
+      /* 手機截圖 */
+      .phone { display: block; width: min(100%, 18.5rem); height: auto; margin-inline: auto; border: 1px solid #4a4155; border-radius: 2rem; box-shadow: 0 0 0 0.45rem #0f0d13, 0 2rem 4rem -1.5rem rgb(0 0 0 / 0.8); }
+
+      .hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+      .split { display: grid; gap: 3rem; align-items: center; }
+      .split p + p { margin-top: 1rem; }
+      .split h2 + p { margin-top: 1rem; }
+      .features > .split + .split { margin-top: clamp(4rem, 9vw, 7rem); }
+      @media (min-width: 48rem) {
+        .split { grid-template-columns: 1.15fr 1fr; gap: 4rem; }
+        .split.flip > :first-child { order: 2; }
+      }
+
+      /* 更多功能 */
+      .more { display: grid; gap: 1.75rem 3rem; margin-top: 2.5rem; }
+      .more dt { color: var(--cream); font-weight: 600; }
+      .more dd { margin-top: 0.2rem; color: var(--muted); font-size: 1rem; }
+      @media (min-width: 40rem) { .more { grid-template-columns: 1fr 1fr; } }
+
+      .band { background: #1a1722; border-block: 1px solid var(--line); }
+      .cards { display: grid; gap: 1.25rem; margin-top: 2.5rem; }
+      @media (min-width: 52rem) { .cards.three { grid-template-columns: repeat(3, 1fr); } .cards.two { grid-template-columns: 1fr 1fr; } }
+      .card { padding: 1.6rem; border: 1px solid var(--line); border-radius: 1.25rem; background: var(--panel); }
+      .card ul, .card ol { margin-top: 0.75rem; padding-left: 1.3rem; }
+      .card li + li { margin-top: 0.55rem; }
+      .card li::marker { color: var(--accent); }
+      .card p { margin-top: 0.75rem; }
+      .card .note { margin-top: 1rem; }
+      .card.warn { border-color: rgb(232 168 124 / 0.55); }
+
+      /* 常見問題 */
+      .faq { margin-top: 2rem; border-top: 1px solid var(--line); }
+      details { border-bottom: 1px solid var(--line); }
+      summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0.25rem; color: var(--cream); font-weight: 600; cursor: pointer; list-style: none; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "＋"; color: var(--accent); }
+      details[open] summary::after { content: "－"; }
+      details p { max-width: 46rem; padding: 0 0.25rem 1.4rem; }
+
+      .final { text-align: center; }
+      .final .actions { justify-content: center; }
+      footer { padding-block: 2.5rem calc(env(safe-area-inset-bottom, 0px) + 3rem); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+      footer ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0; list-style: none; }
+      footer p { margin-top: 1rem; }
+
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
-    <!-- Top Nav -->
-    <header class="nav-wrap">
-      <div class="container nav">
-        <a href="#top" class="brand">
-          <img src="../icon-source.svg" alt="" class="brand-icon" />
-          <div class="brand-name">
-            <span class="brand-title">解放倡議手帳</span>
-            <span class="brand-sub">Rhythm Diary</span>
-          </div>
-        </a>
-
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="#features">核心功能</a>
-          <a href="#privacy">隱私紅線</a>
-          <a href="#stack">技術架構</a>
-          <a href="#download">立即使用</a>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="./"><img src="../icon-source.svg" width="32" height="32" alt="" />解放倡議手帳</a>
+        <nav aria-label="頁面導覽">
+          <a href="#features">功能</a>
+          <a href="#privacy">隱私</a>
+          <a href="#install">安裝</a>
+          <a href="#faq">常見問題</a>
         </nav>
-
-        <div class="nav-actions">
-          <div class="pill-group" title="Theme">
-            <button
-              class="theme-dot active"
-              data-theme-btn="candle"
-              style="background: #e8a87c"
-              aria-label="Candlelight theme"
-            ></button>
-            <button
-              class="theme-dot"
-              data-theme-btn="mist"
-              style="background: #c9a9a6"
-              aria-label="Mist rose theme"
-            ></button>
-            <button
-              class="theme-dot"
-              data-theme-btn="moss"
-              style="background: #7ab2a8"
-              aria-label="Moss green theme"
-            ></button>
-          </div>
-
-        </div>
       </div>
     </header>
 
-    <main id="top">
-      <!-- Hero -->
+    <main id="main">
       <section class="hero">
-        <div class="container hero-grid">
+        <div class="wrap split">
           <div>
-            <div class="eyebrow">
-              <span class="eyebrow-dot"></span>
-              <span id="version-badge">Local-First · 離線優先</span>
+            <h1><span class="nb">記錄自慰與親熱的</span><span class="nb">私密手帳</span></h1>
+            <p class="lead">記下時間、時長、對象與當下的感受，再從日曆和統計裡看見自己的節律。不用註冊帳號，紀錄只存在你的裝置上。</p>
+            <div class="actions">
+              <a class="btn primary" href="../">開啟網頁版</a>
+              <a class="btn" href="#install">安裝到手機</a>
             </div>
-            <h1 class="hero-title">
-              <span>一本私密的個人節律日記</span>
-              <span class="hero-title-serif">
-                Record, reflect, and stay in tune with yourself.
-              </span>
-            </h1>
-            <p class="hero-desc">
-              用計時或補錄記下每一次與自己相處的片刻，再從日曆與趨勢裡看見自己的節律。不用註冊帳號，也不會上傳雲端，所有紀錄只存在你的裝置上。網頁版打開就能用，也有支援系統懸浮計時的 Android App。
-            </p>
-
-            <div class="hero-cta">
-              <a href="../" class="btn btn-primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                <span>開啟 Web PWA</span>
-              </a>
-              <a
-                id="hero-apk-link"
-                href="https://github.com/ivantw829/LUVSIC/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span>下載 Android APK</span>
-              </a>
-              <a
-                href="https://github.com/ivantw829/LUVSIC"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-ghost"
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                <span>GitHub</span>
-              </a>
-            </div>
-
-            <div class="hero-meta">
-              <span class="hero-meta-item">✦ <span>離線也能完整使用</span></span>
-              <span class="hero-meta-item">✦ <span>Android 系統級懸浮窗</span></span>
-            </div>
+            <p class="note">免費、沒有廣告，iPhone、Android 與電腦都能使用。</p>
           </div>
+          <img class="phone" src="./overview.webp" width="780" height="1688" alt="總覽畫面：開始計時與補錄按鈕、今日次數與時長，以及本週節律長條圖" fetchpriority="high" />
+        </div>
+      </section>
 
-          <!-- Interactive App Preview -->
-          <div class="phone-stage">
-            <div class="phone-glow"></div>
-            <div class="phone-frame">
-              <div class="phone-notch"></div>
-              <div class="mockup-tabs">
-                <button class="mockup-tab active" data-tab="overview">概覽計時</button>
-                <button class="mockup-tab" data-tab="disguise">低調圖示</button>
-              </div>
+      <section id="features" class="band">
+        <div class="wrap features">
+          <div class="split">
+            <div>
+              <h2>開始時按一下，結束後再補上感受</h2>
+              <p>選好這次是自慰還是親熱，就能開始計時，時長會自動記下來。關掉畫面或離開 App，計時仍以開始的時間計算，不會中斷。</p>
+              <p>忘了計時也沒關係，事後可以補錄。常用的搭配能存成快速組合，下次點一下就帶入。</p>
+            </div>
+            <img class="phone" src="./timer.webp" width="780" height="1688" alt="開始計時的畫面：選擇親熱、對象與行為" loading="lazy" decoding="async" />
+          </div>
+          <div class="split flip">
+            <div>
+              <h2>寫下只有自己看得到的細節</h2>
+              <p>每一筆都能記錄高潮次數、對象、行為、刺激形式、道具與當下的感受，全部選填。對象用暱稱或代號就好，選項也可以依自己的習慣增減。</p>
+            </div>
+            <img class="phone" src="./detail.webp" width="780" height="1688" alt="紀錄詳情：時間、時長、高潮次數、對象、行為與備註" loading="lazy" decoding="async" />
+          </div>
+          <div class="split">
+            <div>
+              <h2>翻開日曆，回顧每一天</h2>
+              <p>日曆有週、月、年三種檢視，顏色越深，代表當天的紀錄越多。點開日期就能看到那天的每一筆。</p>
+            </div>
+            <img class="phone" src="./calendar.webp" width="780" height="1688" alt="月曆：有紀錄的日子以深淺不同的顏色標示" loading="lazy" decoding="async" />
+          </div>
+          <div class="split flip">
+            <div>
+              <h2>從統計認識自己的節律</h2>
+              <p>洞察頁整理了平均時長、間隔、常見時段與近 30 天的變化，自慰與親熱可以分開看。這些數字只用來認識自己，沒有好壞之分，也不能當作健康診斷。</p>
+            </div>
+            <img class="phone" src="./insights.webp" width="780" height="1688" alt="洞察畫面：總次數、平均時長與間隔，以及自慰與親熱的分布" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </section>
 
-              <!-- Panel 1: Overview & Floating Timer -->
-              <div class="mockup-panel active" data-panel="overview">
-                <div class="mini-card">
-                  <div class="score-row">
-                    <div>
-                      <div style="font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;">本週節律評分</div>
-                      <div style="font-size: 15px; font-weight: 600; margin-top: 2px;">節律穩定 · 身心平衡</div>
-                      <div style="font-size: 12px; color: var(--muted); margin-top: 4px;">近 7 日平均 18.4 分鐘</div>
-                    </div>
-                    <div class="score-ring">
-                      <svg width="72" height="72" viewBox="0 0 72 72">
-                        <circle cx="36" cy="36" r="29" fill="none" stroke="#2a2630" stroke-width="6"></circle>
-                        <circle
-                          cx="36"
-                          cy="36"
-                          r="29"
-                          fill="none"
-                          stroke="rgb(var(--accent))"
-                          stroke-width="6"
-                          stroke-linecap="round"
-                          stroke-dasharray="182.2"
-                          stroke-dashoffset="25.5"
-                        ></circle>
-                      </svg>
-                      <div class="score-ring-val font-mono">86</div>
-                    </div>
-                  </div>
-                  <div class="bars" aria-hidden="true">
-                    <div class="bar" style="height: 45%"></div>
-                    <div class="bar" style="height: 68%"></div>
-                    <div class="bar" style="height: 36%"></div>
-                    <div class="bar hi" style="height: 88%"></div>
-                    <div class="bar" style="height: 55%"></div>
-                    <div class="bar hi" style="height: 95%"></div>
-                    <div class="bar" style="height: 62%"></div>
-                  </div>
-                </div>
+      <section>
+        <div class="wrap">
+          <h2>其他功能</h2>
+          <dl class="more">
+            <div><dt>密碼鎖</dt><dd>用 4 到 8 位數字上鎖，離開 App 一段時間後會自動鎖上。Android App 還會在最近使用畫面隱藏內容，並禁止截圖。</dd></div>
+            <div><dt>備份與還原</dt><dd>匯出的檔案包含紀錄與設定，換裝置時可以匯入，太久沒備份也會提醒你。</dd></div>
+            <div><dt>匯出 Excel</dt><dd>把紀錄存成 .xlsx 試算表，用 Excel、Numbers 或 Google 試算表自行整理。</dd></div>
+            <div><dt>記錄提醒</dt><dd>可以每天、每週固定幾天，或每隔幾小時提醒一次。網頁版只有在頁面開著時才能提醒。</dd></div>
+            <div><dt>主畫面捷徑</dt><dd>在 Android 長按圖示，就能直接開始計時或補錄。</dd></div>
+            <div><dt>懸浮計時</dt><dd>Android App 切到其他 App 時，計時仍會浮在畫面上，點方塊就能結束並記錄。</dd></div>
+          </dl>
+        </div>
+      </section>
 
-                <div class="mini-card" style="padding: 12px 14px;">
-                  <div style="font-size: 11px; color: var(--muted); margin-bottom: 6px;">互動體驗：應用內懸浮計時膠囊</div>
-                  <div class="timer-capsule">
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                      <span class="timer-dot" id="demo-dot"></span>
-                      <span class="font-mono" id="demo-time" style="font-size: 15px; font-weight: 600;">00:00</span>
-                    </div>
-                    <div style="display: flex; gap: 6px;">
-                      <button class="timer-btn" id="demo-toggle">開始</button>
-                      <button class="timer-btn" id="demo-reset">重設</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 2: App Icon -->
-              <div class="mockup-panel" data-panel="disguise">
-                <div class="mini-card">
-                  <div style="font-size: 12px; color: rgb(var(--accent-glow)); margin-bottom: 6px;">手帳圖示</div>
-                  <div style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
-                    一本附書籤緞帶的手帳，節律線從外框右上角的開口穿出，末端是一顆光點。線條簡約，放在主畫面上也不張揚。
-                  </div>
-                  <div class="disguise-grid">
-                    <div class="disguise-item active">
-                      <img src="../icon-source.svg" alt="解放倡議手帳的 App 圖示" />
-                      <div class="disguise-label">解放倡議手帳</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="mini-card" style="font-size: 12px; color: var(--muted);">
-                  <span style="color: rgb(var(--accent));">●</span>
-                  <span>PIN 密碼只以 SHA-256 雜湊存在裝置本機，不會同步到任何雲端。</span>
-                </div>
-              </div>
-
+      <section id="privacy" class="band">
+        <div class="wrap">
+          <h2>你的紀錄留在你的裝置上</h2>
+          <p class="lead">沒有帳號、雲端同步、廣告或追蹤，App 也沒有任何上傳紀錄的功能。</p>
+          <div class="cards two">
+            <div class="card">
+              <h3>什麼時候會連網</h3>
+              <ul>
+                <li>載入網頁版，以及更新網頁版的程式。</li>
+                <li>檢查有沒有新版本，順便讀取開發者公告，一天最多自動檢查一次。</li>
+              </ul>
+              <p>兩者都只有下載，不會送出紀錄或個人資料。不過就像瀏覽任何網站，提供網頁的 GitHub 會看到連線的 IP 位址。安裝之後沒有網路也能使用。</p>
+            </div>
+            <div class="card warn">
+              <h3>使用前請先知道</h3>
+              <ul>
+                <li>密碼鎖只擋住畫面，裝置裡的紀錄沒有加密，懂技術又拿得到裝置的人仍可能讀出內容。</li>
+                <li>清除瀏覽器資料、解除安裝 App 或裝置遺失，紀錄都會跟著消失，而且沒有人能幫你救回來。</li>
+                <li>匯出的備份與 Excel 檔也沒有加密，請存放在安全的地方。</li>
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Features -->
-      <section class="section" id="features">
-        <div class="container">
-          <div class="section-head reveal">
-            <div class="section-eyebrow">Features</div>
-            <h2 class="section-title">為私密記錄與日常覺察而設計</h2>
-            <p class="section-desc">
-              從即時懸浮計時、日曆熱力圖到本地 PIN 鎖，每個細節都圍繞「低干擾、可信賴、資料自主」打造。
-            </p>
-          </div>
-
-          <div class="features-grid">
-            <article class="surface surface-hover feature-card reveal">
-              <div class="feature-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              </div>
-              <h3 class="feature-title">雙模式紀錄與跨應用懸浮計時</h3>
-              <p class="feature-desc">
-                支援手動表單補錄或應用內懸浮計時膠囊即時記錄。Android 版在切換至背景時會自動啟動前景服務懸浮窗（FloatingTimerService），搭配常駐通知一鍵返回。
-              </p>
-              <div class="tag-row">
-                <span class="tag">自訂形式與道具庫</span>
-                <span class="tag">快捷預設組合</span>
-                <span class="tag">本地定時提醒</span>
-              </div>
-            </article>
-
-            <article class="surface surface-hover feature-card reveal">
-              <div class="feature-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
-              </div>
-              <h3 class="feature-title">多維度統計分析與資料自主</h3>
-              <p class="feature-desc">
-                提供概覽儀表板、週/月/年日曆視圖、時段熱力圖、週柱狀圖、趨勢折線與節律評分環。隨時匯出 JSON 完整備份或 Excel 報表。
-              </p>
-              <div class="tag-row">
-                <span class="tag">JSON 備份還原</span>
-                <span class="tag">Excel 報表匯出</span>
-                <span class="tag">Android MediaStore</span>
-              </div>
-            </article>
-
-            <article class="surface surface-hover feature-card reveal">
-              <div class="feature-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-              </div>
-              <h3 class="feature-title">PIN 鎖保護與低調圖示</h3>
-              <p class="feature-desc">
-                內建本地 PIN 碼鎖定，雜湊值僅保存於裝置本機。桌面圖示採用簡約線條設計，放在主畫面上也不引人注目。
-              </p>
-              <div class="tag-row">
-                <span class="tag">SHA-256 本地鎖</span>
-                <span class="tag">簡約線條圖示</span>
-                <span class="tag">多款暖色主題</span>
-              </div>
-            </article>
-
-            <article class="surface surface-hover feature-card reveal">
-              <div class="feature-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-              </div>
-              <h3 class="feature-title">完全離線、零帳號</h3>
-              <p class="feature-desc">
-                沒有帳號、雲端同步、社群或分析追蹤，也不載入線上字型。唯一的連網行為是檢查新版本；提醒通知全部由裝置本機排程。
-              </p>
-              <div class="tag-row">
-                <span class="tag">無帳號</span>
-                <span class="tag">無雲端上傳</span>
-                <span class="tag">本機通知</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Privacy & Invariants -->
-      <section class="section" id="privacy">
-        <div class="container">
-          <div class="section-head reveal">
-            <div class="section-eyebrow">Privacy First</div>
-            <h2 class="section-title">寫進架構裡的隱私紅線</h2>
-            <p class="section-desc">
-              解放倡議手帳把隱私與離線可用當成不能退讓的工程底線，而不只是宣傳標語。
-            </p>
-          </div>
-
-          <div class="privacy-grid">
-            <div class="surface privacy-card reveal">
-              <div class="privacy-num">01 / LOCAL-FIRST</div>
-              <h3 class="feature-title">無雲端依賴、零帳號也能用</h3>
-              <p class="feature-desc" style="margin: 0;">
-                所有紀錄都存在裝置本機的 <code>localStorage</code>，改版時會自動遷移舊資料。App 不需要任何後端伺服器就能完整運作。
-              </p>
+      <section id="install">
+        <div class="wrap">
+          <h2>安裝方式</h2>
+          <p class="lead">網頁版不必安裝，<a href="../">打開就能用</a>。放到主畫面之後開啟比較快，也比較不容易被瀏覽器清除資料。</p>
+          <div class="cards three">
+            <div class="card">
+              <h3>iPhone、iPad</h3>
+              <ol>
+                <li>用 Safari 開啟 <a href="../">liberate.asdtw.org</a>。</li>
+                <li>點「分享」按鈕，選擇「加入主畫面」。</li>
+                <li>之後都從主畫面的圖示開啟。</li>
+              </ol>
+              <p class="note">主畫面版與 Safari 裡的紀錄是分開存放的，請先加入主畫面再開始記錄。</p>
             </div>
-
-            <div class="surface privacy-card reveal">
-              <div class="privacy-num">02 / ZERO-LEAK PIN</div>
-              <h3 class="feature-title">密碼鎖雜湊絕不上傳</h3>
-              <p class="feature-desc" style="margin: 0;">
-                PIN 密碼只以雜湊值存在裝置本機。App 本身沒有任何上傳資料的管道。
-              </p>
+            <div class="card">
+              <h3>Android</h3>
+              <ol>
+                <li><a href="https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest/download/liberate.apk">下載 APK 安裝檔</a>。</li>
+                <li>打開下載的檔案，依畫面指示允許安裝。</li>
+                <li>安裝完成後即可使用。</li>
+              </ol>
+              <p class="note">有新版本時 App 會提示，直接安裝新的 APK 就能更新，紀錄會保留。需要 Android 7.0 以上。</p>
             </div>
-
-            <div class="surface privacy-card reveal">
-              <div class="privacy-num">03 / OFFLINE ONLY</div>
-              <h3 class="feature-title">唯一連網：檢查更新</h3>
-              <p class="feature-desc" style="margin: 0;">
-                App 只會讀取公開的 <code>version.json</code> 確認有沒有新版本與開發者公告，不會傳送任何紀錄或個人資料；離線時檢查失敗也不影響使用。
-              </p>
+            <div class="card">
+              <h3>電腦</h3>
+              <ol>
+                <li>用 Chrome 或 Edge 開啟 <a href="../">liberate.asdtw.org</a>。</li>
+                <li>點網址列右側的安裝圖示。</li>
+                <li>之後可以像一般程式一樣開啟。</li>
+              </ol>
+              <p class="note">Mac 的 Safari 請從「檔案」選單選擇「加入 Dock」。</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Tech Stack -->
-      <section class="section" id="stack">
-        <div class="container">
-          <div class="section-head reveal">
-            <div class="section-eyebrow">Architecture</div>
-            <h2 class="section-title">現代化跨平台技術棧</h2>
-            <p class="section-desc">
-              一套程式碼同時驅動 GitHub Pages Web PWA 與 Capacitor 8 Android 原生應用，並透過 GitHub Actions 自動建置與發版。
-            </p>
-          </div>
-
-          <div class="stack-grid">
-            <div class="surface stack-card reveal">
-              <div class="stack-layer">Frontend</div>
-              <div class="stack-name">React 18 + TypeScript 5.8 + Vite 6</div>
-              <div class="stack-note">Tailwind CSS 3.4 暖色主題系統與 Lucide 圖示</div>
-            </div>
-
-            <div class="surface stack-card reveal">
-              <div class="stack-layer">State & Offline</div>
-              <div class="stack-name">Zustand 5 + vite-plugin-pwa</div>
-              <div class="stack-note">Workbox 靜態資源預快取與向後相容資料遷移</div>
-            </div>
-
-            <div class="surface stack-card reveal">
-              <div class="stack-layer">Android Native</div>
-              <div class="stack-name">Capacitor 8 + 3 個自訂原生外掛</div>
-              <div class="stack-note">懸浮計時窗、背景保活與 MediaStore 存檔</div>
-            </div>
+      <section id="faq" class="band">
+        <div class="wrap">
+          <h2>常見問題</h2>
+          <div class="faq">
+            <details>
+              <summary>紀錄會不會被別人看到？</summary>
+              <p>App 沒有帳號，也沒有上傳紀錄的功能，開發者看不到你的內容。拿得到你裝置的人仍有可能打開 App，建議開啟密碼鎖，並替手機本身設定螢幕鎖定。</p>
+            </details>
+            <details>
+              <summary>換手機時，紀錄怎麼搬過去？</summary>
+              <p>在舊裝置打開「我的 → 資料備份 → 匯出 JSON 備份」，把檔案傳到新裝置，再從同一個畫面匯入。匯入時可以選擇和現有紀錄合併，或是整個取代。備份檔沒有加密，傳完請記得刪除。</p>
+            </details>
+            <details>
+              <summary>忘記密碼怎麼辦？</summary>
+              <p>密碼無法找回，也沒有重設的方法。只能清除 App 或網站的資料重新開始，再匯入之前的備份，因此開啟密碼鎖之前，請先匯出一份備份。</p>
+            </details>
+            <details>
+              <summary>網頁版和 Android App 的紀錄會同步嗎？</summary>
+              <p>不會。兩邊各自存放資料，不同的瀏覽器之間也是分開的，請固定用其中一種，需要時再用備份檔搬移。</p>
+            </details>
+            <details>
+              <summary>為什麼 Android 會跳出安裝來源的警告？</summary>
+              <p>App 沒有上架 Google Play，直接從網路下載 APK 時，Android 都會要求確認。請只從這個網站或專案的 GitHub 頁面下載。</p>
+            </details>
+            <details>
+              <summary>需要付費嗎？</summary>
+              <p>完全免費，沒有廣告，也沒有付費功能。程式碼以 MIT 授權公開，任何人都可以檢查。</p>
+            </details>
           </div>
         </div>
       </section>
 
-      <!-- CTA -->
-      <section class="section" id="download">
-        <div class="container">
-          <div class="surface cta-box reveal">
-            <div class="section-eyebrow" style="margin-bottom: 12px;">Get Started</div>
-            <h2 class="cta-title">開始你的節律覺察日記</h2>
-            <p class="cta-desc">
-              你可以直接在瀏覽器開啟 Web PWA（支援加入主畫面離線使用），或下載由 GitHub Actions 自動編譯簽章的 Android APK。
-            </p>
-            <div class="cta-buttons">
-              <a href="../" class="btn btn-primary">開啟 Web PWA</a>
-              <a
-                id="footer-apk-link"
-                href="https://github.com/ivantw829/LUVSIC/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-secondary"
-               
-              >下載 Android APK</a>
-              <a
-                href="https://github.com/ivantw829/LUVSIC/blob/main/CHANGELOG.md"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-ghost"
-               
-              >查看更新日誌</a>
-            </div>
+      <section class="final">
+        <div class="wrap">
+          <h2>從今天的一筆開始</h2>
+          <div class="actions">
+            <a class="btn primary" href="../">開啟網頁版</a>
+            <a class="btn" href="https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest/download/liberate.apk">下載 Android App</a>
           </div>
         </div>
       </section>
     </main>
 
     <footer>
-      <div class="container footer-inner">
-        <div>
-          解放倡議手帳（LUVSIC）· 由 ivantw829 維護
-        </div>
-        <div class="footer-links">
-          <a href="../">Web PWA 應用</a>
-          <a href="https://github.com/ivantw829/LUVSIC" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/ivantw829/LUVSIC/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        </div>
+      <div class="wrap">
+        <ul>
+          <li><a href="https://github.com/ivantw829/liberation-advocacy-notebook">原始碼</a></li>
+          <li><a href="https://github.com/ivantw829/liberation-advocacy-notebook/blob/main/CHANGELOG.md">更新紀錄</a></li>
+          <li><a href="https://github.com/ivantw829/liberation-advocacy-notebook/issues">回報問題</a></li>
+          <li><a href="https://github.com/ivantw829/liberation-advocacy-notebook/blob/main/LICENSE">MIT 授權</a></li>
+        </ul>
+        <p>解放倡議手帳（LUVSIC）由 ivantw829 維護，改編自 <a href="https://github.com/sillyrun2luv/LUVSIC">sillyrun2luv/LUVSIC</a>。以 React、TypeScript 與 Capacitor 製作。畫面中的紀錄皆為示範資料。</p>
       </div>
     </footer>
-
-    <script>
-      (function () {
-        // 1. 互動 Demo 用文案（僅繁體中文）
-        const pack = { demoStart: "開始", demoPause: "暫停" };
-
-        let timerRunning = false;
-        let timerSeconds = 0;
-        let timerInterval = null;
-
-        // 2. 主題色切換
-        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const t = btn.getAttribute("data-theme-btn");
-            if (t === "candle") {
-              document.documentElement.removeAttribute("data-theme");
-            } else {
-              document.documentElement.setAttribute("data-theme", t);
-            }
-            document.querySelectorAll("[data-theme-btn]").forEach((b) => {
-              b.classList.toggle("active", b === btn);
-            });
-          });
-        });
-
-        // 3. 手機 Mockup 分頁切換
-        document.querySelectorAll("[data-tab]").forEach((tab) => {
-          tab.addEventListener("click", () => {
-            const target = tab.getAttribute("data-tab");
-            document.querySelectorAll("[data-tab]").forEach((t) => t.classList.toggle("active", t === tab));
-            document.querySelectorAll("[data-panel]").forEach((p) => {
-              p.classList.toggle("active", p.getAttribute("data-panel") === target);
-            });
-          });
-        });
-
-        // 5. 懸浮計時膠囊互動 Demo
-        const demoTime = document.getElementById("demo-time");
-        const demoToggle = document.getElementById("demo-toggle");
-        const demoReset = document.getElementById("demo-reset");
-        const demoDot = document.getElementById("demo-dot");
-
-        function formatSec(sec) {
-          const m = String(Math.floor(sec / 60)).padStart(2, "0");
-          const s = String(sec % 60).padStart(2, "0");
-          return m + ":" + s;
-        }
-
-        if (demoToggle && demoReset && demoTime && demoDot) {
-          demoToggle.addEventListener("click", () => {
-            if (timerRunning) {
-              clearInterval(timerInterval);
-              timerRunning = false;
-              demoDot.classList.remove("running");
-              demoToggle.textContent = pack.demoStart;
-            } else {
-              timerRunning = true;
-              demoDot.classList.add("running");
-              demoToggle.textContent = pack.demoPause;
-              timerInterval = setInterval(() => {
-                timerSeconds += 1;
-                demoTime.textContent = formatSec(timerSeconds);
-              }, 1000);
-            }
-          });
-
-          demoReset.addEventListener("click", () => {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            timerSeconds = 0;
-            demoTime.textContent = "00:00";
-            demoDot.classList.remove("running");
-            demoToggle.textContent = pack.demoStart;
-          });
-        }
-
-        // 6. 讀取 ../version.json 動態更新版本號與 APK 下載連結
-        fetch("../version.json", { cache: "no-store" })
-          .then((r) => (r.ok ? r.json() : null))
-          .then((data) => {
-            if (!data) return;
-            const badge = document.getElementById("version-badge");
-            if (badge && data.version) {
-              badge.textContent = "v" + data.version + " · Local-First";
-            }
-            if (data.apkUrl) {
-              const heroApk = document.getElementById("hero-apk-link");
-              const footerApk = document.getElementById("footer-apk-link");
-              if (heroApk) heroApk.href = data.apkUrl;
-              if (footerApk) footerApk.href = data.apkUrl;
-            }
-          })
-          .catch(() => {});
-
-        // 7. 滾動進場動畫
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-      })();
-    </script>
   </body>
 </html>

@@ -7,6 +7,7 @@ import Record from "@/pages/Record";
 import Profile from "@/pages/Profile";
 import BottomNav from "@/components/BottomNav";
 import Splash from "@/components/Splash";
+import { initialSplash } from "@/lib/splash";
 import LockGate from "@/components/LockGate";
 import RecordDetailProvider from "@/components/RecordDetailProvider";
 import Toaster from "@/components/Toaster";
@@ -24,9 +25,9 @@ export default function App() {
   const view = useUIStore((s) => s.view);
   const themeId = useThemeStore((s) => s.themeId);
   const customColor = useThemeStore((s) => s.customColor);
-  const [showSplash, setShowSplash] = useState(true);
+  const [splash, setSplash] = useState(initialSplash);
   // 固定參考：避免 App 重繪時 Splash 的計時器被重設
-  const hideSplash = useCallback(() => setShowSplash(false), []);
+  const hideSplash = useCallback(() => setSplash(null), []);
   // 唯一負責提醒排程的地方
   useNotification({ scheduler: true });
 
@@ -51,7 +52,7 @@ export default function App() {
 
   return (
     <div className="relative flex min-h-screen flex-col">
-      {showSplash && <Splash onDone={hideSplash} />}
+      {splash && <Splash mode={splash} onDone={hideSplash} />}
 
       <LockGate />
 
@@ -69,7 +70,7 @@ export default function App() {
       {/* Service Worker 僅用於 Web PWA；原生 App 的資源已內建於 APK */}
       {!Capacitor.isNativePlatform() && <PWAUpdatePrompt />}
       {/* 讀 version.json：原生 App 檢查新版，雙端都顯示開發者公告；等啟動畫面結束再提示 */}
-      {!showSplash && <AutoUpdateCheck />}
+      {!splash && <AutoUpdateCheck />}
       <Toaster />
     </div>
   );

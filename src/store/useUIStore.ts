@@ -35,7 +35,7 @@ function toSelection(p: Record<string, unknown>): TimerSelection {
  * 計時狀態持久化：startTime 用牆鐘時間，App 被殺/退出後重開，
  * 依據 startTime 與當前時間差即可繼續"真實計時"。
  * ------------------------------------------------------------------------- */
-const TIMER_STATE_KEY = "ziweiba_timer_state";
+export const TIMER_STATE_KEY = "ziweiba_timer_state";
 const TIMER_LAST_KEY = "ziweiba_timer_last"; // 上次計時用的形式/道具
 
 function hydrateTimer(): TimerState {
@@ -194,6 +194,8 @@ interface UIState {
   startTimerWithSelection: (selection: TimerSelection) => void;
   openTimerStop: (duration: number) => void;
   closeTimerStop: () => void;
+  /** 其他分頁開始或結束計時後，重新讀取計時狀態 */
+  syncTimerFromStorage: () => void;
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
@@ -278,5 +280,10 @@ export const useUIStore = create<UIState>((set, get) => ({
     const timer: TimerState = { running: false, startTime: null, ...EMPTY_SELECTION };
     persistTimer(timer);
     set({ showTimerStop: false, timer });
+  },
+
+  syncTimerFromStorage: () => {
+    const timer = hydrateTimer();
+    set(timer.running ? { timer } : { timer, showTimerStop: false });
   },
 }));

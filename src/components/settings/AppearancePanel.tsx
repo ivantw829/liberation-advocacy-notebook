@@ -3,6 +3,7 @@ import { useRecordStore } from "@/store/useRecordStore";
 import { useThemeStore, THEMES } from "@/store/useThemeStore";
 import { cn } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import Switch from "@/components/Switch";
 import OverlayTimerCard from "@/components/settings/OverlayTimerCard";
 
 /** 外觀與偏好：主題色、浮動計時按鈕 */
@@ -62,6 +63,7 @@ export default function AppearancePanel() {
                 type="color"
                 value={customColor}
                 onChange={(e) => setCustomColor(e.target.value)}
+                aria-label={t("profile.pickColor")}
                 className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
               />
             </label>
@@ -75,6 +77,7 @@ export default function AppearancePanel() {
               }}
               maxLength={7}
               placeholder="#E8A87C"
+              aria-label={t("profile.customColorPlaceholder")}
               className="w-24 rounded-lg border border-line bg-ink-800 px-2.5 py-1.5 font-mono text-xs text-amber-glow outline-none focus:border-amber/50"
             />
             <span className="text-[11px] text-muted">{t("profile.customColorPlaceholder")}</span>
@@ -95,20 +98,11 @@ export default function AppearancePanel() {
                 <div className="mt-0.5 text-xs text-muted">{t("profile.floatingTimerDesc")}</div>
               </div>
             </div>
-            <button
-              onClick={() => setShowFloatingTimer(!showFloatingTimer)}
-              role="switch"
-              aria-checked={showFloatingTimer}
-              className={cn(
-                "relative h-7 w-12 shrink-0 appearance-none rounded-full border-0 p-0 transition-colors",
-                showFloatingTimer ? "bg-amber" : "bg-ink-700",
-              )}
-            >
-              <span className={cn(
-                "absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform",
-                showFloatingTimer ? "translate-x-5" : "translate-x-0",
-              )} />
-            </button>
+            <Switch
+              checked={showFloatingTimer}
+              onChange={() => setShowFloatingTimer(!showFloatingTimer)}
+              label={t("profile.floatingTimer")}
+            />
           </div>
         </div>
       </section>

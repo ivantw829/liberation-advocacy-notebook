@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import App from './App'
 import { applyTheme, useThemeStore } from './store/useThemeStore'
 import { setupTimerNotification } from './lib/timerNotify'
+import { setupAppLock } from './lib/appLock'
+import { requestPersistentStorage, setupCrossTabSync } from './lib/crossTab'
+import { setupDeepLinks } from './lib/deepLink'
 import { Capacitor } from '@capacitor/core'
 import './index.css'
 
@@ -22,6 +25,12 @@ if (Capacitor.isNativePlatform() && 'serviceWorker' in navigator) {
 function start() {
   // 計時通知：計時中在通知欄常駐，點按返回 App 並打開「記錄感受」頁（僅原生）
   setupTimerNotification();
+  // 自動上鎖與螢幕保護
+  setupAppLock();
+  setupCrossTabSync();
+  // 主畫面捷徑、懸浮窗與通知的入口
+  setupDeepLinks(Capacitor.isNativePlatform());
+  if (!Capacitor.isNativePlatform()) requestPersistentStorage();
 
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

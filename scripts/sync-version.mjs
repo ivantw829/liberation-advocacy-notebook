@@ -99,7 +99,7 @@ if (fs.existsSync(appVerPath)) {
 const verJsonPath = path.join(rootDir, "public/version.json");
 let verJson = {
   version: nextVersion,
-  apkUrl: `https://github.com/ivantw829/LUVSIC/releases/download/v${nextVersion}/liberate.apk`,
+  apkUrl: `https://github.com/ivantw829/liberation-advocacy-notebook/releases/download/v${nextVersion}/liberate.apk`,
   notes: `v${nextVersion} 更新`,
 };
 if (fs.existsSync(verJsonPath)) {
@@ -108,7 +108,7 @@ if (fs.existsSync(verJsonPath)) {
     verJson = {
       ...existing,
       version: nextVersion,
-      apkUrl: `https://github.com/ivantw829/LUVSIC/releases/download/v${nextVersion}/liberate.apk`,
+      apkUrl: `https://github.com/ivantw829/liberation-advocacy-notebook/releases/download/v${nextVersion}/liberate.apk`,
       notes: targetNotes ?? existing.notes ?? `v${nextVersion} 更新`,
     };
   } catch {

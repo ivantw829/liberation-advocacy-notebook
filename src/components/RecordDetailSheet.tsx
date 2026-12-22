@@ -79,7 +79,7 @@ export default function RecordDetailSheet({
         <div>
           <span className="label-eyebrow">{t("recordDetail.orgasms")}</span>
           {record.orgasms == null && (
-            <p className="mt-1 text-xs text-muted/80">{t("recordDetail.orgasmsUnset")}</p>
+            <p className="mt-1 text-xs text-muted">{t("recordDetail.orgasmsUnset")}</p>
           )}
         </div>
         {record.orgasms != null && (
@@ -146,7 +146,7 @@ export default function RecordDetailSheet({
             {record.note}
           </p>
         ) : (
-          <p className="mt-2 text-sm text-muted/80">{t("recordDetail.noNote")}</p>
+          <p className="mt-2 text-sm text-muted">{t("recordDetail.noNote")}</p>
         )}
       </div>
     </Sheet>

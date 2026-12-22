@@ -1,15 +1,20 @@
 import { useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { X, Check, Lock, LockKeyhole, Pencil, Eye, EyeOff } from "lucide-react";
 import { useRecordStore } from "@/store/useRecordStore";
 import { toast } from "@/store/useToastStore";
 import { cn, isValidPin, sha256Hex } from "@/lib/utils";
 import { t } from "@/lib/i18n";
+import { useUIStore } from "@/store/useUIStore";
+import { AUTO_LOCK_OPTIONS } from "@/lib/normalize";
+import Switch from "@/components/Switch";
 
 /** 密碼鎖：設定、修改、停用 PIN（僅以 SHA-256 雜湊存於本機） */
 type PinStage = "idle" | "create" | "change" | "disable";
 export default function PasswordPanel() {
   const lock = useRecordStore((s) => s.settings.lock);
   const setLock = useRecordStore((s) => s.setLock);
+  const setLockVerified = useUIStore((s) => s.setLockVerified);
 
   const [stage, setStage] = useState<PinStage>("idle");
   const [oldPin, setOldPin] = useState("");
@@ -29,7 +34,7 @@ export default function PasswordPanel() {
     setNewPin2("");
   };
 
-  const toggleEnabled = async () => {
+  const toggleEnabled = () => {
     if (pending) {
       setStage("idle");
       resetInputs();
@@ -40,6 +45,7 @@ export default function PasswordPanel() {
         setStage("create");
         return;
       }
+      setLockVerified(true);
       setLock({ enabled: true });
       toast(t("settings.passwordLock.enabledToast"), "success");
     } else {
@@ -62,6 +68,8 @@ export default function PasswordPanel() {
     setBusy(true);
     try {
       const hash = await sha256Hex(newPin);
+      // 剛設定完密碼的人就在眼前，不必立刻要求解鎖
+      setLockVerified(true);
       setLock({ passwordHash: hash, enabled: true });
       toast(t("common.done"), "success");
       setStage("idle");
@@ -142,26 +150,7 @@ export default function PasswordPanel() {
             </div>
           </div>
         </div>
-        <button
-          onClick={toggleEnabled}
-          role="switch"
-          aria-checked={lock.enabled || pending}
-          className={cn(
-            "relative h-7 w-12 shrink-0 appearance-none rounded-full border-0 p-0 transition-colors",
-            pending
-              ? "animate-pulse bg-amber/50"
-              : lock.enabled
-                ? "bg-amber"
-                : "bg-ink-700",
-          )}
-        >
-          <span
-            className={cn(
-              "absolute left-0.5 top-0.5 h-6 w-6 rounded-full bg-white shadow transition-transform",
-              lock.enabled || pending ? "translate-x-5" : "translate-x-0",
-            )}
-          />
-        </button>
+        <Switch checked={lock.enabled} pending={pending} onChange={toggleEnabled} label={t("settings.passwordLock.title")} />
       </div>
 
       {stage === "create" && (
@@ -246,6 +235,38 @@ export default function PasswordPanel() {
         </div>
       )}
 
+      {stage === "idle" && lock.enabled && (
+        <div className="mt-4 rounded-xl border border-line bg-ink-900/60 p-4">
+          <p id="auto-lock-label" className="text-sm text-cream">{t("settings.passwordLock.autoLock")}</p>
+          <p className="mt-0.5 text-xs text-muted">{t("settings.passwordLock.autoLockDesc")}</p>
+          <div role="radiogroup" aria-labelledby="auto-lock-label" className="mt-3 grid grid-cols-2 gap-2">
+            {AUTO_LOCK_OPTIONS.map((seconds) => {
+              const active = lock.autoLockSeconds === seconds;
+              return (
+                <button
+                  key={String(seconds)}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setLock({ autoLockSeconds: seconds })}
+                  className={cn(
+                    "rounded-lg border px-2 py-2 text-xs transition-colors",
+                    active
+                      ? "border-amber bg-amber/10 text-amber-glow"
+                      : "border-line bg-ink-800 text-muted hover:border-amber/40",
+                  )}
+                >
+                  {autoLockLabel(seconds)}
+                </button>
+              );
+            })}
+          </div>
+          {Capacitor.isNativePlatform() && (
+            <p className="mt-3 text-[11px] leading-relaxed text-muted">{t("settings.passwordLock.screenSecurity")}</p>
+          )}
+        </div>
+      )}
+
       {stage === "idle" && hasPin && (
         <button
           onClick={startChange}
@@ -257,6 +278,12 @@ export default function PasswordPanel() {
       )}
     </section>
   );
+}
+
+function autoLockLabel(seconds: number | null): string {
+  if (seconds === null) return t("settings.passwordLock.autoLockRestart");
+  if (seconds === 0) return t("settings.passwordLock.autoLockNow");
+  return t("settings.passwordLock.autoLockMinutes", seconds / 60);
 }
 
 interface PinRowProps {
@@ -294,7 +321,7 @@ function PinRow({ label, value, onChange, show, onToggle, mismatch }: PinRowProp
           <button
             type="button"
             onClick={onToggle}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted/70 hover:text-amber-glow"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted hover:text-amber-glow"
             aria-label={show ? t("lockGate.hidePassword") : t("lockGate.showPassword")}
           >
             {show ? <EyeOff size={15} /> : <Eye size={15} />}

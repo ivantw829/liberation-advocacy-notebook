@@ -1,13 +1,21 @@
 #!/usr/bin/env bash
 # ==============================================================================
 # macOS / Linux 一鍵建置 Android APK 腳本
-# 用法：npm run apk:build  或  bash scripts/build-apk.sh
+# 用法：npm run apk:build                正式版（關閉 WebView 偵錯，與 GitHub Release 相同）
+#       npm run apk:build -- debug       偵錯版（可用 chrome://inspect 除錯）
+# 兩者使用同一組簽章，可以互相覆蓋安裝。
 # ==============================================================================
 
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$PROJECT_ROOT"
+
+case "${1:-release}" in
+  release) VARIANT="release"; VARIANT_TASK="Release" ;;
+  debug) VARIANT="debug"; VARIANT_TASK="Debug" ;;
+  *) echo "❌ 未知的版本類型：$1（可用 release 或 debug）"; exit 1 ;;
+esac
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
@@ -65,12 +73,12 @@ printf "sdk.dir=%s\n" "$ANDROID_HOME" > "$PROJECT_ROOT/android/local.properties"
 chmod +x "$PROJECT_ROOT/android/gradlew"
 (
   cd "$PROJECT_ROOT/android"
-  ./gradlew assembleDebug --no-daemon
+  ./gradlew "assemble$VARIANT_TASK" --no-daemon
 )
 
 echo ""
 echo "=== [4/4] 複製輸出產物至專案根目錄 ==="
-APK_SRC="$PROJECT_ROOT/android/app/build/outputs/apk/debug/app-debug.apk"
+APK_SRC="$PROJECT_ROOT/android/app/build/outputs/apk/$VARIANT/app-$VARIANT.apk"
 APK_DST="$PROJECT_ROOT/liberate.apk"
 cp "$APK_SRC" "$APK_DST"
 

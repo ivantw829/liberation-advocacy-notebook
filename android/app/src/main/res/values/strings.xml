@@ -6,4 +6,7 @@
     <string name="custom_url_scheme">com.selfdefense.app</string>
     <!-- 計時懸浮窗前台服務的通知頻道名稱（顯示於系統通知設定） -->
     <string name="timer_overlay_channel">計時懸浮窗</string>
+    <!-- 長按桌面圖示的捷徑，文字與 zh-TW.json 的 timerStart.start、overview.manualEntry 一致 -->
+    <string name="shortcut_timer">開始計時</string>
+    <string name="shortcut_record">補錄一筆</string>
 </resources>
