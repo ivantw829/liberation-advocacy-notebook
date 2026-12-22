@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <!-- 這一頁沒有任何程式碼，也不連到其他網站載入資源 -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
     <meta name="theme-color" content="#15131A" />
     <title>解放倡議手帳｜自慰與親熱的私密紀錄手帳</title>
     <meta name="description" content="解放倡議手帳是記錄自慰與親熱的私密手帳，可以計時或事後補錄，再從日曆與統計看見自己的節律。不用註冊帳號，紀錄只存在你的裝置上，打開網頁就能用，也有 Android App。" />
@@ -188,7 +188,7 @@
       .skip:focus { top: 1rem; }
 
       /* 頁首 */
-      header { position: sticky; top: 0; z-index: 5; background: rgb(21 19 26 / 0.94); border-bottom: 1px solid var(--line); }
+      header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
       header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; padding-block: 0.7rem; }
       .brand { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; color: var(--cream); font-weight: 600; text-decoration: none; }
       .brand img { width: 2rem; height: 2rem; border-radius: 0.5rem; }

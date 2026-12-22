@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ivantw829/LUVSIC/releases/latest"><img src="https://img.shields.io/github/v/release/ivantw829/LUVSIC?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=D9956A" alt="最新版本" /></a>
+  <a href="https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest"><img src="https://img.shields.io/github/v/release/ivantw829/liberation-advocacy-notebook?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=D9956A" alt="最新版本" /></a>
   <img src="https://img.shields.io/badge/Web-PWA-241F2D" alt="Web PWA" />
   <img src="https://img.shields.io/badge/Android-Capacitor%208-241F2D?logo=android&logoColor=F2C9A8" alt="Android" />
   <img src="https://img.shields.io/badge/%E5%B8%B3%E8%99%9F-%E4%B8%8D%E9%9C%80%E8%A6%81-F2C9A8" alt="不需要帳號" />
@@ -18,7 +18,7 @@
 <p align="center">
   <a href="https://liberate.asdtw.org/"><b>線上使用</b></a>
   ・
-  <a href="https://github.com/ivantw829/LUVSIC/releases/latest"><b>下載 Android APK</b></a>
+  <a href="https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest"><b>下載 Android APK</b></a>
   ・
   <a href="https://liberate.asdtw.org/intro/">專案介紹頁</a>
   ・
@@ -51,24 +51,27 @@
 - 可以用表單補錄，也可以開啟計時器即時記錄實際時長。
 - 計時中，App 內會顯示懸浮計時膠囊。
 - Android 版退到背景後，會改用系統層級的懸浮窗與常駐通知繼續計時，點通知就能回到記錄畫面。
+- 自慰與親熱分開記錄，可填高潮次數、對象、行為、形式、道具與感受。
 - 形式、道具與常用組合都能自訂，並可設定每天、每週或每隔幾小時的本機提醒。
+- 長按 Android 桌面圖示（或已安裝的 PWA），可以直接開始計時或補錄。
 
 ### 統計與資料
 
 - 總覽、日曆（週／月／年）、時段熱力圖、週長條圖、趨勢折線圖與節律評分環。
-- 可匯出與匯入 JSON 備份，也能匯出 Excel 報表，Android 版會把檔案直接存進系統的「下載」資料夾。
+- 可匯出與匯入 JSON 備份，內容包含紀錄與設定，匯入時可選擇合併或取代。超過 30 天沒有備份時，總覽會提醒。
+- 可匯出 Excel（.xlsx）。Android 版會把檔案直接存進系統的「下載」資料夾。
 
 ### 個人化
 
 - 內建多款主題配色，介面為繁體中文（臺灣）。
-- 可開啟 PIN 密碼鎖，密碼只以 SHA-256 雜湊存在本機。
+- 可開啟 PIN 密碼鎖，離開 App 一段時間後自動上鎖。Android 版在密碼鎖開啟時，會隱藏最近使用畫面的內容並禁止截圖。
 
 ## 安裝與使用
 
 | 平台 | 方式 |
 | :--- | :--- |
 | 瀏覽器 | 開啟 <https://liberate.asdtw.org/> 即可使用，可從瀏覽器選單「加到主畫面」安裝成 PWA，離線也能開啟。 |
-| Android | 到 [Releases](https://github.com/ivantw829/LUVSIC/releases/latest) 下載 APK 安裝。新版本可以直接覆蓋安裝，紀錄不會消失。 |
+| Android | 到 [Releases](https://github.com/ivantw829/liberation-advocacy-notebook/releases/latest) 下載 APK 安裝。新版本可以直接覆蓋安裝，紀錄不會消失。 |
 
 Android App 開啟時會自動檢查更新，也可以從「我的 → 關於 → 檢查更新」手動檢查。
 
@@ -77,6 +80,8 @@ Android App 開啟時會自動檢查更新，也可以從「我的 → 關於 �
 - 所有紀錄只存在裝置本機的 `localStorage`，沒有帳號、雲端同步、社群功能或分析追蹤。
 - 不載入線上字型或 CDN 資源，通知也都是裝置本機排程，不經過推播伺服器。
 - 會連網的只有三件事：檢查新版本、讀取開發者公告（和版本資訊放在同一個 `version.json`），以及 PWA Service Worker 更新。連線失敗時不會影響任何本機功能。
+- 網頁內建連線限制（CSP），瀏覽器會擋下連往其他網域的請求。
+- 密碼鎖只擋住畫面，密碼以 SHA-256 雜湊存在本機，紀錄本身沒有加密。匯出的備份與 Excel 檔同樣沒有加密，請妥善保存。
 - 桌面圖示採用簡約的線條設計，放在主畫面上不顯眼。
 
 ## 圖示設計
@@ -95,7 +100,7 @@ Android App 開啟時會自動檢查更新，也可以從「我的 → 關於 �
 | 狀態管理 | Zustand 5（`localStorage` 持久化，以 `migrate` 處理版本升級） |
 | 樣式與圖示 | Tailwind CSS 3.4、Lucide React |
 | 離線支援 | `vite-plugin-pwa`（Workbox 預先快取靜態資源） |
-| Android 原生層 | Capacitor 8，加上 3 個自訂 Java Plugin（檔案儲存、背景保活、懸浮計時窗） |
+| Android 原生層 | Capacitor 8，加上 4 個自訂 Java Plugin（檔案儲存、背景保活、懸浮計時窗、螢幕保護） |
 
 ```text
 src/
@@ -123,20 +128,22 @@ npm run dev          # 啟動開發伺服器
 | `npm run dev` | 啟動 Vite 開發伺服器 |
 | `npm run check` | TypeScript 型別檢查，並確認程式碼用到的字典 key 都存在 |
 | `npm run lint` | ESLint 程式碼檢查 |
+| `npm test` | 執行單元測試（Vitest） |
 | `npm run build` | 打包 PWA 到 `dist/` |
 | `npm run icons:generate` | 重新產生所有平台的 App 圖示 |
 | `npm run og:generate` | 依 `scripts/og/og.html` 重新產生分享預覽圖 `public/og-image.jpg`（需要 Google Chrome） |
+| `npm run screenshots:generate` | 以示範資料重新產生介紹頁截圖（需要 Google Chrome 與 Node.js 22 以上） |
 | `npm run version:sync -- <ver> [notes]` | 同步全專案 6 處版本號與更新說明 |
 | `npm run cap:sync` | 把 `dist/` 同步到 Capacitor Android 專案 |
-| `npm run apk:build` | 在 macOS／Linux 一鍵建置前端並打包 `liberate.apk` |
+| `npm run apk:build` | 在 macOS／Linux 一鍵建置前端並打包 `liberate.apk`，加上 `-- debug` 可產生能除錯的版本 |
 
-送出變更前，至少要通過 `npm run check && npm run lint && npm run build`。
+送出變更前，至少要通過 `npm run check && npm run lint && npm test && npm run build`，PR 也會自動執行同樣的檢查。
 
 ## 部署與發版
 
-每次推送到 `main`，[deploy.yml](./.github/workflows/deploy.yml) 會自動把最新的 PWA 部署到 GitHub Pages，並編譯固定簽章的 Android APK（`liberate.apk`），再依 `public/version.json` 的版本號建立或更新對應的 `v<version>` GitHub Release。
+每次推送到 `main`，[deploy.yml](./.github/workflows/deploy.yml) 會讀取 `public/version.json` 的版本號。如果這個版本還沒發布過，就編譯固定簽章的 Android APK（`liberate.apk`）並建立 `v<version>` GitHub Release，成功後才把 PWA 部署到 GitHub Pages。已發布過的版本只更新網頁，不會覆寫 APK。
 
-正式網址是 <https://liberate.asdtw.org/>，舊的 `/LUVSIC/` 子路徑仍可連線。
+正式網址是 <https://liberate.asdtw.org/>。
 
 ## 發布開發者公告
 

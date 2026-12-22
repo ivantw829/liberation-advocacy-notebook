@@ -35,9 +35,10 @@ description: >-
 4. **建置與靜態檢查驗證**
    ```bash
    export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-   npm run check && npm run lint && npm run build
+   npm run check && npm run lint && npm test && npm run build
    ```
 
 5. **提交與觸發 CI/CD（依使用者指示決定是否 push）**
    - Commit 格式建議：`chore(release): v<新版本號>`
-   - 推送至 `main` 分支後，`.github/workflows/deploy.yml` 會自動部署 GitHub Pages 並以 `public/version.json` 的版本與說明建立 `v<新版本號>` GitHub Release 及上傳 `liberate.apk`。
+   - 推送至 `main` 分支後，`.github/workflows/deploy.yml` 會以 `public/version.json` 的版本與說明建立 `v<新版本號>` GitHub Release 並上傳 release 版 `liberate.apk`，成功後才部署 GitHub Pages。
+   - 同一個版本號的 Release 已存在時只部署網頁，不會覆寫 APK。App 或原生層有改動時務必升版。
