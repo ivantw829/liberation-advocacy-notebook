@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
-  "apkUrl": "https://github.com/ivantw829/liberation-advocacy-notebook/releases/download/v0.7.0/liberate.apk",
-  "notes": "新增完整備份與備份提醒、自動上鎖、標準 .xlsx 匯出與主畫面捷徑。修正提醒可能重複響、同時開兩個分頁會遺失紀錄、匯入備份直接覆蓋等問題。更新後請開啟一次 App，提醒才會重新排程。"
+  "version": "0.7.1",
+  "apkUrl": "https://github.com/ivantw829/liberation-advocacy-notebook/releases/download/v0.7.1/liberate.apk",
+  "notes": "修正間隔提醒在一段時間沒開 App 後停止，Android 可開啟準時提醒。補錄不再接受未來時間，清空紀錄後可以復原，讀取失敗的資料可以救回或匯出。更新後請開啟一次 App，提醒才會重新排程。"
 }

@@ -13,6 +13,8 @@ interface RecordState {
   updateRecord: (id: string, patch: Partial<Omit<RecordEntry, "id" | "createdAt">>) => void;
   deleteRecord: (id: string) => void;
   restoreRecord: (record: RecordEntry) => void;
+  /** 放回多筆紀錄（復原清空、救回損毀資料）；已存在的 id 不重複插入 */
+  restoreRecords: (records: RecordEntry[]) => void;
   clearAll: () => void;
 
   setReminder: (patch: Partial<Settings["reminder"]>) => void;
@@ -76,6 +78,12 @@ export const useRecordStore = create<RecordState>()(
           // 已存在則不重複插入
           if (state.records.some((r) => r.id === record.id)) return state;
           return { records: [...state.records, record] };
+        }),
+
+      restoreRecords: (records) =>
+        set((state) => {
+          const ids = new Set(state.records.map((r) => r.id));
+          return { records: [...state.records, ...records.filter((r) => !ids.has(r.id))] };
         }),
 
       clearAll: () => set({ records: [] }),

@@ -8,6 +8,7 @@ import type { ParsedBackup } from "@/lib/backupFormat";
 import { formatDateCN } from "@/lib/date";
 import { useBackupStore } from "@/store/useBackupStore";
 import { t } from "@/lib/i18n";
+import CorruptDataNotice from "@/components/CorruptDataNotice";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import ImportDialog from "@/components/settings/ImportDialog";
 
@@ -15,6 +16,7 @@ import ImportDialog from "@/components/settings/ImportDialog";
 export default function BackupPanel() {
   const records = useRecordStore((s) => s.records);
   const clearAll = useRecordStore((s) => s.clearAll);
+  const restoreRecords = useRecordStore((s) => s.restoreRecords);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [incoming, setIncoming] = useState<ParsedBackup | null>(null);
@@ -41,6 +43,7 @@ export default function BackupPanel() {
 
   return (
     <div className="space-y-5">
+      <CorruptDataNotice />
       <div className="flex items-start gap-3 rounded-2xl border border-line bg-ink-850/70 p-4">
         <HardDrive size={18} className="mt-0.5 shrink-0 text-amber-glow" />
         <div className="min-w-0">
@@ -93,7 +96,14 @@ export default function BackupPanel() {
         onConfirm={() => {
           clearAll();
           setConfirmClear(false);
-          toast(t("settings.dataExport.cleared"), "warn");
+          toast(t("settings.dataExport.cleared"), "warn", {
+            label: t("common.undo"),
+            durationMs: 12_000,
+            onAction: () => {
+              restoreRecords(records);
+              toast(t("settings.dataExport.clearUndone", records.length), "success");
+            },
+          });
         }}
         onCancel={() => setConfirmClear(false)}
       />

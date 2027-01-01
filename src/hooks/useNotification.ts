@@ -88,10 +88,10 @@ async function scheduleNativeReminders(reminder: ReminderConfig): Promise<void> 
   try {
     await ensureChannels();
     await LocalNotifications.schedule({
-      notifications: list.map((n) => ({
+      notifications: list.map(({ last, ...n }) => ({
         ...n,
         title: reminderTitle(),
-        body: reminderBody(),
+        body: last ? t("reminder.notifBodyLast") : reminderBody(),
         channelId: channelFor(reminder.sound),
       })),
     });
@@ -110,6 +110,8 @@ const enqueue = (job: () => Promise<void>) => {
 const usePermissionStore = create<{
   permission: NotificationPermission;
   setPermission: (p: NotificationPermission) => void;
+  /** Android 12 以上的「鬧鐘與提醒」權限；null = 不適用或尚未查詢 */
+  exactAlarm: boolean | null;
 }>((set) => ({
   permission: (() => {
     if (typeof window === "undefined") return "unsupported";
@@ -118,7 +120,28 @@ const usePermissionStore = create<{
     return Notification.permission as NotificationPermission;
   })(),
   setPermission: (permission) => set({ permission }),
+  exactAlarm: null,
 }));
+
+/** 查詢能否準時觸發；Android 11 以下一律回傳 granted */
+async function refreshExactAlarm(): Promise<void> {
+  try {
+    const { exact_alarm } = await LocalNotifications.checkExactNotificationSetting();
+    usePermissionStore.setState({ exactAlarm: exact_alarm === "granted" });
+  } catch {
+    /* 查不到就不顯示準時提醒的選項 */
+  }
+}
+
+/** 開啟系統的「鬧鐘與提醒」設定頁，返回後更新狀態（scheduler 會跟著重新排程） */
+async function requestExactAlarm(): Promise<void> {
+  try {
+    await LocalNotifications.changeExactNotificationSetting();
+  } catch (err) {
+    console.error("[reminder] 無法開啟鬧鐘權限設定", err);
+  }
+  await refreshExactAlarm();
+}
 
 interface UseNotificationOptions {
   /**
@@ -138,6 +161,7 @@ interface UseNotificationOptions {
 export function useNotification({ scheduler = false }: UseNotificationOptions = {}) {
   const permission = usePermissionStore((s) => s.permission);
   const setPermission = usePermissionStore((s) => s.setPermission);
+  const exactAlarm = usePermissionStore((s) => s.exactAlarm);
 
   // 原生環境：啟動時查詢權限狀態
   useEffect(() => {
@@ -157,6 +181,17 @@ export function useNotification({ scheduler = false }: UseNotificationOptions = 
       cancelled = true;
     };
   }, [scheduler, setPermission]);
+
+  // 使用者可能直接到系統設定開關，回到 App 時重新查詢
+  useEffect(() => {
+    if (!scheduler || !isNative()) return;
+    const refresh = () => {
+      if (document.visibilityState === "visible") void refreshExactAlarm();
+    };
+    refresh();
+    document.addEventListener("visibilitychange", refresh);
+    return () => document.removeEventListener("visibilitychange", refresh);
+  }, [scheduler]);
 
   const requestPermission = useCallback(async (): Promise<boolean> => {
     if (isNative()) {
@@ -229,7 +264,7 @@ export function useNotification({ scheduler = false }: UseNotificationOptions = 
     return () => window.clearInterval(timer);
   }, [scheduler, permission, fire]);
 
-  // 提醒設定變動、權限授予、App 啟動時重新排程（間隔模式的一次性通知也在此補滿）
+  // 提醒設定變動、通知或鬧鐘權限變動、App 啟動時重新排程（間隔模式的一次性通知也在此補滿）
   const reminder = useRecordStore((s) => s.settings.reminder);
   useEffect(() => {
     if (!scheduler) return;
@@ -238,11 +273,13 @@ export function useNotification({ scheduler = false }: UseNotificationOptions = 
     enqueue(() =>
       reminder.enabled && permission === "granted" ? scheduleNativeReminders(reminder) : cancelNativeReminders(),
     );
-  }, [scheduler, reminder, permission]);
+  }, [scheduler, reminder, permission, exactAlarm]);
 
   return {
     permission,
     requestPermission,
+    exactAlarm,
+    requestExactAlarm,
     fire,
     isNative: isNative(),
   };

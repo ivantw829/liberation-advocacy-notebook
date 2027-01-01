@@ -137,6 +137,11 @@ export function toDatetimeLocalValue(d: Date | number): string {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
+/** 是否為未來時間；容許一分鐘誤差，因為時間欄位只到分鐘，畫面上的「現在」也每分鐘才更新 */
+export function isFuture(ts: number, now: number = Date.now()): boolean {
+  return ts > now + 60_000;
+}
+
 /** 把 datetime-local 的值解析為時間戳 */
 export function fromDatetimeLocalValue(v: string): number {
   return new Date(v).getTime();
