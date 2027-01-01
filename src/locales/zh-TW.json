@@ -74,6 +74,7 @@
     "notePlaceholder": "此刻的狀態、感受……",
     "submit": "記錄下來",
     "timeInvalid": "時間格式不正確",
+    "timeInFuture": "時間不能晚於現在，請檢查日期",
     "updated": "已更新記錄",
     "manualSaved": "已記錄（補錄）",
     "presetSaved": "已儲存預設「{0}」",
@@ -215,7 +216,7 @@
     "kindSplit": "自慰與親熱",
     "localOnlyWarning": "所有資料只存在這台裝置上。換裝置、清除瀏覽資料或解除安裝前，請先匯出備份。",
     "clearAllConfirm": "清空全部記錄？",
-    "clearAllWarning": "這將刪除你所有的記錄，且無法復原。建議先匯出備份。",
+    "clearAllWarning": "這將刪除你所有的記錄，且清空後只有短暫時間可以按「復原」。建議先匯出備份。",
     "confirmClear": "確認清空",
     "headingLead": "看見",
     "headingEmphasis": "節律",
@@ -326,6 +327,7 @@
       "importJsonDesc": "可選擇合併或取代目前的紀錄",
       "dangerZone": "危險操作",
       "cleared": "已清空全部記錄",
+      "clearUndone": "已復原 {0} 筆紀錄",
       "exportExcelSuccess": "已匯出 Excel",
       "mergeSuccess": "已合併備份，新增 {0} 筆紀錄",
       "importUndone": "已回到匯入前的狀態",
@@ -429,6 +431,9 @@
     "browserNote": "網頁版只有在頁面開著時才能提醒，關閉後不會收到通知。",
     "notifTitle": "解放倡議手帳 · 該記錄了",
     "notifBody": "別忘了今天的這一筆，幾秒就好。",
+    "notifBodyLast": "預排的提醒到這裡結束，開啟 App 就會繼續提醒。",
+    "exactDesc": "系統目前可能為了省電延後提醒。允許「鬧鐘與提醒」權限後會比較準時。",
+    "exactAction": "開啟準時提醒",
     "testTitle": "解放倡議手帳 · 測試通知",
     "testBody": "看到這則通知，代表提醒可以正常運作。",
     "testSent": "已發送測試通知",
@@ -563,5 +568,17 @@
     "stale": "超過 {0} 天沒有備份了",
     "desc": "紀錄只存在這台裝置，遺失或清除資料後無法找回。",
     "action": "匯出備份"
+  },
+  "corruptData": {
+    "title": "有一份資料讀取失敗，已另外保留",
+    "recoverable": "其中 {0} 筆紀錄可以救回，會加進目前的紀錄，不會覆蓋。",
+    "nothingToRecover": "沒有其他可以自動救回的紀錄。可以先匯出原始內容保存，再刪除這份資料。",
+    "recover": "救回紀錄",
+    "recovered": "已救回 {0} 筆紀錄",
+    "export": "匯出原始內容",
+    "exported": "已匯出原始內容",
+    "delete": "刪除這份資料",
+    "deleteConfirm": "刪除保留的資料？",
+    "deleteWarning": "只會刪除讀取失敗的這一份，目前的紀錄不受影響。刪除後無法復原。"
   }
 }

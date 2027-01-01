@@ -11,8 +11,9 @@ import type { ReminderConfig } from "@/types";
 
 export const ID_DAILY = 1001;
 export const ID_WEEKLY_BASE = 1100; // 1100 + weekday(0-6)
-export const ID_INTERVAL_BASE = 1200; // 1200..1229
-export const INTERVAL_SLOTS = 30; // interval 模式預先排定未來 30 個時間點
+export const ID_INTERVAL_BASE = 1200; // 1200..1299
+/** 無法用每日循環表示的間隔（例如 5 小時、48 小時），預先排定的次數；Android 每個 App 最多 500 個鬧鐘 */
+export const INTERVAL_SLOTS = 100;
 
 const HOUR_MS = 3_600_000;
 /** 網頁版每分鐘檢查一次；分頁在背景時計時器會被延後，超過這個時間就當作錯過，不再補發 */
@@ -20,6 +21,8 @@ const WEB_GRACE_MS = 5 * 60_000;
 
 export interface ReminderSchedule {
   id: number;
+  /** 預排的最後一則：之後不會再響，內文要請使用者開啟 App 續排 */
+  last?: true;
   schedule:
     | { on: { weekday?: number; hour: number; minute: number; second: 0 }; allowWhileIdle: true }
     | { at: Date; allowWhileIdle: true };
@@ -46,8 +49,22 @@ export function nextIntervalTimes(anchor: number, ms: number, now: number, count
 export function buildNativeSchedules(reminder: ReminderConfig, anchor: number, now: number): ReminderSchedule[] {
   if (!reminder.enabled) return [];
   if (reminder.mode === "interval") {
-    return nextIntervalTimes(anchor, intervalMs(reminder), now, INTERVAL_SLOTS).map((at, i) => ({
+    const ms = intervalMs(reminder);
+    const hours = ms / HOUR_MS;
+    // 能整除一天的間隔，每天的時刻都相同，用 on 每日循環，不必靠開啟 App 補排
+    if (24 % hours === 0) {
+      const start = new Date(anchor);
+      return Array.from({ length: 24 / hours }, (_, i) => ({
+        id: ID_INTERVAL_BASE + i,
+        schedule: {
+          on: { hour: (start.getHours() + i * hours) % 24, minute: start.getMinutes(), second: 0 },
+          allowWhileIdle: true,
+        },
+      }));
+    }
+    return nextIntervalTimes(anchor, ms, now, INTERVAL_SLOTS).map((at, i) => ({
       id: ID_INTERVAL_BASE + i,
+      ...(i === INTERVAL_SLOTS - 1 ? { last: true as const } : {}),
       schedule: { at: new Date(at), allowWhileIdle: true },
     }));
   }

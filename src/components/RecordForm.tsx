@@ -6,6 +6,7 @@ import { toast } from "@/store/useToastStore";
 import { t } from "@/lib/i18n";
 import {
   fromDatetimeLocalValue,
+  isFuture,
   toDatetimeLocalValue,
 } from "@/lib/date";
 import { cn } from "@/lib/utils";
@@ -180,6 +181,10 @@ export default function RecordForm({ editing, onDone, onCancel }: RecordFormProp
       toast(t("record.timeInvalid"), "warn");
       return;
     }
+    if (isFuture(ts)) {
+      toast(t("record.timeInFuture"), "warn");
+      return;
+    }
     const dur = Math.max(0, Math.round(duration * 60) / 60); // 保留到秒精度
     const isPartner = kind === "partner";
     // RecordForm = 手動補錄表單 → isTimerEntry 固定 false
@@ -242,6 +247,7 @@ export default function RecordForm({ editing, onDone, onCancel }: RecordFormProp
           id="rf-when"
           type="datetime-local"
           value={when}
+          max={toDatetimeLocalValue(Date.now())}
           onChange={(e) => setWhen(e.target.value)}
           className="field-input [color-scheme:dark]"
         />

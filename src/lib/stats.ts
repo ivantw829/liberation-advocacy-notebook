@@ -1,5 +1,5 @@
 import type { RecordEntry, RecordKind } from "@/types";
-import { addDays, isSameDay, lastNDays, startOfDay } from "./date";
+import { addDays, isFuture, isSameDay, lastNDays, startOfDay } from "./date";
 import { t } from "@/lib/i18n";
 
 export interface DayCount {
@@ -35,12 +35,11 @@ export function todayStats(records: RecordEntry[], now: Date = new Date()) {
   };
 }
 
-/** 距上一次的間隔（毫秒），無記錄返回 null */
+/** 距上一次的間隔（毫秒），無記錄返回 null；舊版可能存入未來時間的紀錄，略過不計 */
 export function sinceLast(records: RecordEntry[], now: Date = new Date()): number | null {
-  if (records.length === 0) return null;
   let latest = -Infinity;
-  for (const r of records) if (r.timestamp > latest) latest = r.timestamp;
-  return now.getTime() - latest;
+  for (const r of records) if (r.timestamp > latest && !isFuture(r.timestamp, now.getTime())) latest = r.timestamp;
+  return latest === -Infinity ? null : Math.max(0, now.getTime() - latest);
 }
 
 /** 總統計 */

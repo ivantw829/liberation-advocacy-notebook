@@ -18,10 +18,25 @@ describe("buildNativeSchedules", () => {
   });
 
   it("間隔：從起算點往後排，不會因為重開 App 而延後", () => {
-    const list = buildNativeSchedules(reminder({ mode: "interval", intervalHours: 6 }), 0, 7 * HOUR);
+    const list = buildNativeSchedules(reminder({ mode: "interval", intervalHours: 5 }), 0, 7 * HOUR);
     const times = list.map((n) => "at" in n.schedule && n.schedule.at.getTime());
     expect(list).toHaveLength(INTERVAL_SLOTS);
-    expect(times.slice(0, 2)).toEqual([12 * HOUR, 18 * HOUR]);
+    expect(times.slice(0, 2)).toEqual([10 * HOUR, 15 * HOUR]);
+    // 只有最後一則要請使用者開啟 App 續排
+    expect(list.filter((n) => n.last).map((n) => n.id)).toEqual([list[list.length - 1].id]);
+  });
+
+  it("間隔能整除一天時用每日循環，不會在預排用完後停止", () => {
+    const anchor = new Date(2026, 11, 22, 21, 35, 40).getTime();
+    const hoursOf = (intervalHours: number) =>
+      buildNativeSchedules(reminder({ mode: "interval", intervalHours }), anchor, anchor).map((n) => {
+        if (!("on" in n.schedule)) throw new Error("應使用 on 排程");
+        expect(n.schedule.on.minute).toBe(35);
+        return n.schedule.on.hour;
+      });
+    expect(hoursOf(8)).toEqual([21, 5, 13]);
+    expect(hoursOf(24)).toEqual([21]);
+    expect(new Set(hoursOf(1)).size).toBe(24);
   });
 
   it("關閉或沒選任何一天時不排程", () => {

@@ -12,6 +12,10 @@
          沒有這個權限時，"一鍵加白"按鈕會降級為跳轉到應用詳情頁手動操作。 -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+    <!-- 準時提醒：Android 12+ 沒有此權限時，提醒只能用非精確鬧鐘，可能被系統延後。
+         Android 14+ 預設不授予，由使用者在提醒設定中自行開啟。 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
     <!-- 懸浮窗 / 系統級覆蓋層：用於跨 App 顯示計時懸浮膠囊按鈕（需用戶手動授權，不是運行時彈窗權限） -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- 前台服務（懸浮窗必須依附前台服務才不容易被殺，Android 8+ 強制要求） -->

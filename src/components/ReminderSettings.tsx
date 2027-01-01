@@ -37,7 +37,7 @@ function summarize(r: ReturnType<typeof useRecordStore.getState>["settings"]["re
 export default function ReminderSettings() {
   const reminder = useRecordStore((s) => s.settings.reminder);
   const setReminder = useRecordStore((s) => s.setReminder);
-  const { permission, requestPermission, fire, isNative } = useNotification();
+  const { permission, requestPermission, exactAlarm, requestExactAlarm, fire, isNative } = useNotification();
 
   const handleToggleEnabled = async () => {
     if (!reminder.enabled) {
@@ -203,6 +203,16 @@ export default function ReminderSettings() {
             </div>
             <Switch checked={reminder.sound} onChange={() => setReminder({ sound: !reminder.sound })} label={t("reminder.sound")} />
           </div>
+
+          {/* 準時提醒（Android 12 以上需要另外授權） */}
+          {exactAlarm === false && (
+            <div className="rounded-lg border border-line bg-ink-800 p-3">
+              <p className="text-xs leading-relaxed text-muted">{t("reminder.exactDesc")}</p>
+              <button onClick={() => void requestExactAlarm()} className="btn-secondary mt-2 py-2 text-xs">
+                {t("reminder.exactAction")}
+              </button>
+            </div>
+          )}
 
           {/* 測試 */}
           <button

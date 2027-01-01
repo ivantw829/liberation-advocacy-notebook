@@ -17,6 +17,7 @@ import RecordItem from "@/components/RecordItem";
 import SubTabs from "@/components/SubTabs";
 import PageLoading from "@/components/PageLoading";
 import BackupReminder from "@/components/BackupReminder";
+import CorruptDataNotice from "@/components/CorruptDataNotice";
 import { useElapsed, formatClock } from "@/hooks/useElapsed";
 
 // 子頁面按需載入，縮小首屏 bundle（離線時由 Service Worker 預快取提供）
@@ -98,6 +99,7 @@ function HomeContent() {
         )}
       </header>
 
+      <CorruptDataNotice />
       <BackupReminder now={now} />
 
       {/* 主要操作：開始計時 / 補錄 */}
