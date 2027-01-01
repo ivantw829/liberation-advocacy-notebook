@@ -53,14 +53,6 @@ export default {
           "0%,100%": { opacity: "0.85" },
           "50%": { opacity: "1" },
         },
-        slideInLeft: {
-          "0%": { transform: "translateX(-100%)" },
-          "100%": { transform: "translateX(0)" },
-        },
-        slideInRight: {
-          "0%": { transform: "translateX(100%)" },
-          "100%": { transform: "translateX(0)" },
-        },
         slideUp: {
           "0%": { transform: "translateY(100%)" },
           "100%": { transform: "translateY(0)" },
@@ -101,8 +93,6 @@ export default {
         riseIn: "riseIn 0.5s cubic-bezier(0.22,1,0.36,1) both",
         fadeIn: "fadeIn 0.4s ease both",
         flicker: "flicker 4s ease-in-out infinite",
-        slideInLeft: "slideInLeft 0.32s cubic-bezier(0.22,1,0.36,1) both",
-        slideInRight: "slideInRight 0.32s cubic-bezier(0.22,1,0.36,1) both",
         slideUp: "slideUp 0.36s cubic-bezier(0.22,1,0.36,1) both",
         splashShake: "splashShake 0.7s ease-in-out both",
         drawLine: "drawLine 0.8s cubic-bezier(0.65,0,0.35,1) both",
