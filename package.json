@@ -55,9 +55,6 @@
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^5.1.2"
   },
-  "allowScripts": {
-    "sharp@0.33.5": true
-  },
   "overrides": {
     "tar": "^8.1.7",
     "glob": "^15.0.3",
